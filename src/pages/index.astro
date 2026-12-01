@@ -325,8 +325,17 @@ const homeEvents = [...upcoming, ...events.filter((e) => e.data.featured && !upc
   }
   /* On phones, don't make people scroll past empty sky to reach the words. */
   @media (max-width: 640px) {
+    /* On a phone the headline sits right under the sunlit top of the water, so the glow is
+       smaller and softer there and the words keep at least 3:1 contrast. */
     .hero {
       min-height: auto;
+      background:
+        radial-gradient(45% 22% at 95% -4%, rgb(255 214 120 / 0.35) 0%, transparent 70%),
+        radial-gradient(110% 40% at 75% -10%, rgb(63 179 196 / 0.55) 0%, transparent 60%),
+        linear-gradient(180deg, var(--ocean-bright) 0%, var(--ocean) 48%, var(--deep) 100%);
+    }
+    .hero__caustics {
+      opacity: 0.55;
     }
     .hero__inner {
       padding-top: 56px;
@@ -574,7 +583,7 @@ const homeEvents = [...upcoming, ...events.filter((e) => e.data.featured && !upc
   }
   .isr-card {
     background:
-      radial-gradient(50% 60% at 100% 100%, rgb(255 214 120 / 0.18), transparent 70%),
+      radial-gradient(50% 60% at 100% 100%, rgb(255 214 120 / 0.1), transparent 70%),
       linear-gradient(340deg, var(--ocean-bright), var(--ocean));
     border-radius: var(--radius);
     padding: clamp(28px, 4vw, 44px);
@@ -603,11 +612,13 @@ const homeEvents = [...upcoming, ...events.filter((e) => e.data.featured && !upc
     padding-top: 1em;
     border-top: 1px solid rgb(255 255 255 / 0.25);
   }
+  /* Sized to its words, which sit on the darker left side of the card, away from the warm corner glow. */
   .isr-card__by {
+    width: fit-content;
     margin: 6px 0 0;
     font-size: 0.85rem;
     font-weight: 700;
-    color: var(--ink-soft);
+    color: var(--sun-text);
   }
   /* Give the feed the bigger side on wide screens so it can scale up. */
   @media (min-width: 900px) {

@@ -191,6 +191,16 @@ const moreHtml = prose(more?.rendered?.html).replace(/<(\/?)h2\b/g, '<$1h3');
     text-decoration: none;
     font-weight: 600;
   }
+  /* These come before the phone rules below, so on phones the "More on this page" list stays hidden. */
+  .layers-toc ul {
+    margin: 0;
+    padding-left: 1.2em;
+    list-style: none;
+    display: grid;
+  }
+  .layers-toc__more {
+    margin-top: 1.5em;
+  }
   /* Phones and tablets: the jump list rides along the top as a row of chips, so you can always get to the next layer. */
   @media (max-width: 999px) {
     .layers-page > * {
@@ -257,15 +267,6 @@ const moreHtml = prose(more?.rendered?.html).replace(/<(\/?)h2\b/g, '<$1h3');
   .builder-intro {
     max-width: 640px;
     margin-bottom: 28px;
-  }
-  .layers-toc ul {
-    margin: 0;
-    padding-left: 1.2em;
-    list-style: none;
-    display: grid;
-  }
-  .layers-toc__more {
-    margin-top: 1.5em;
   }
   .more-wrap {
     display: grid;
