@@ -1,7 +1,8 @@
 /**
  * LAYERS OF PROTECTION
  * Used by the home page and the Water Safety page.
- * Every claim here should trace back to a source in docs/RESEARCH.md.
+ * Every claim here should trace back to a source in the research notes (RESEARCH.md in the
+ * private repo, avemath/BcofADAM-private).
  */
 export interface Layer {
   id: string;
