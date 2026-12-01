@@ -89,6 +89,8 @@ export const nav: NavItem[] = [
       { label: 'Drowning facts', href: '/the-facts' },
       { label: 'Water safety in Pennsylvania', href: '/pennsylvania' },
       { label: 'Water Watcher pledge', href: '/water-watcher' },
+      { label: 'Water safety quiz', href: '/quiz' },
+      { label: 'Home checklist', href: '/checklist' },
       { label: 'Resources & printables', href: '/resources' },
     ],
   },
@@ -113,6 +115,7 @@ export const nav: NavItem[] = [
     children: [
       { label: 'About us', href: '/about' },
       { label: 'News', href: '/news' },
+      { label: 'Press', href: '/press' },
       { label: 'Contact', href: '/contact' },
     ],
   },
