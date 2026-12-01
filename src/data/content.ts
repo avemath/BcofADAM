@@ -15,6 +15,7 @@ import checklistJson from './checklist.json';
 import quizJson from './quiz.json';
 import flyerJson from './flyer.json';
 import eventsPageJson from './events-page.json';
+import waterWatcherJson from './water-watcher.json';
 import { review } from '../lib/review';
 
 export interface Fact {
@@ -181,3 +182,6 @@ export const eventsPage: { inviteTitle?: string; inviteText?: string } = eventsP
 export const factsReview = review(factsJson);
 /** "Last reviewed" for Survivors & Families (Studio → Pages → Survivors & Families). */
 export const survivorsReview = review(survivorsJson);
+
+/** The "Remind me every May" sign-up on the Water Watcher page. Shows only when the newsletter form is set up. */
+export const waterWatcher: { reminderTitle?: string; reminderText?: string } = waterWatcherJson;
