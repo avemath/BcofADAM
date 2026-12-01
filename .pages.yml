@@ -429,6 +429,19 @@ content:
           - name: policyUrl
             label: Link to the full AAP policy
             type: string
+      - name: water-watcher-page
+        label: "Water Watcher pledge: May reminder sign-up"
+        type: file
+        path: src/data/water-watcher.json
+        format: json
+        fields:
+          - name: reminderTitle
+            label: Heading
+            type: string
+            description: Shows under the pledge only once the newsletter form is set up (Site settings, Newsletter form address). Leave empty to hide it.
+          - name: reminderText
+            label: A sentence or two under the heading
+            type: text
       - name: events-page
         label: "Events: invite box"
         type: file
