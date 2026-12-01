@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { album } from '../data/content';
+import { album, eventsPage } from '../data/content';
 import Album from '../components/Album.astro';
 import PhotoGrid from '../components/PhotoGrid.astro';
 import EventCard from '../components/EventCard.astro';
@@ -23,6 +23,9 @@ const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
 const origin = new URL(url('/'), Astro.site).href.replace(/\/$/, '');
 // Upcoming events (including the yearly ones) as structured data for search engines.
 const jsonLd = upcoming.map((e) => eventLd(e, origin, pageUrl)).filter((x) => x !== undefined);
+// When every upcoming event is a yearly "Everywhere" day, invite people to bring us to them.
+const placeless = (loc?: string) => !loc?.trim() || /^everywhere$/i.test(loc.trim());
+const showInvite = !!eventsPage.inviteTitle?.trim() && upcoming.every((e) => placeless(e.data.location));
 const village = (album.village ?? []).filter((p) => p.photo);
 ---
 
@@ -53,6 +56,18 @@ const village = (album.village ?? []).filter((p) => p.photo);
           <div class="grid grid--3" style="margin-top: 28px">
             {upcoming.map((e) => <EventCard event={e} />)}
           </div>
+          {showInvite && (
+            <div class="invite card">
+              <div>
+                <h3>{eventsPage.inviteTitle}</h3>
+                {eventsPage.inviteText && <p>{eventsPage.inviteText}</p>}
+              </div>
+              <div class="btn-row invite__actions">
+                <a class="btn btn--ocean" href={url('/get-involved#request-a-talk')}>Request a talk</a>
+                <a class="btn btn--ghost" href={url('/contact')}>Host a fundraiser</a>
+              </div>
+            </div>
+          )}
         </div>
       </section>
     )
@@ -114,5 +129,30 @@ const village = (album.village ?? []).filter((p) => p.photo);
   }
   .next-up a {
     color: var(--sun);
+  }
+  .invite {
+    display: grid;
+    gap: 8px 32px;
+    align-items: center;
+    margin-top: 28px;
+    border-left: 6px solid var(--sun);
+  }
+  .invite h3 {
+    margin-bottom: 0.3em;
+  }
+  .invite p {
+    margin: 0;
+    max-width: 60ch;
+  }
+  .invite__actions {
+    margin-top: 0.5rem;
+  }
+  @media (min-width: 900px) {
+    .invite {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+    .invite__actions {
+      margin-top: 0;
+    }
   }
 </style>
