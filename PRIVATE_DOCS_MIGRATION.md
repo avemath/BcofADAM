@@ -1,12 +1,21 @@
-# Moving `docs/` out of this public repo
+# Moving `docs/` and `archive/` out of this public repo
 
-This repo is public, and `docs/` holds private family planning material: the launch checklist (IRS, tax and money notes), story notes, questions for Mom and Dad, the research notes, the brand guide, the Studio guide and the photo release template. Anyone can read them today, and they stay in the git history even after they're deleted.
+This repo is public, and two folders in it hold private family material:
 
-This guide moves them to a private repo and then removes them from this repo's history. **Nothing here has been done yet.** Do it after the `audit-fixes` pull request is merged, because rewriting history changes every commit ID and would break an open pull request.
+- **`docs/`**: the launch checklist (IRS, tax and money notes), story notes, questions for Mom and Dad, the research notes, the brand guide, the Studio guide and the photo release template.
+- **`archive/`** (about 39 MB): family photos that aren't on the website, including hospital photos, two camera-roll folders, `facebook-posts.txt` (the text of Mom's Facebook posts), a Word document of Facebook photos, and old flyers with personal phone numbers.
 
-## Step 1: Copy `docs/` into a new private repo (keeps its history)
+Anyone can read them today, and they stay in the git history even after they're deleted. This guide copies both folders to a private repo, `avemath/BcofADAM-private`, and then removes them from this repo's history.
 
-1. On GitHub, create a new **private** repo, for example `avemath/BcofADAM-private`. Leave it empty (no README).
+**Nothing here has been done yet. Do it in this order:**
+
+1. **Merge the `audit-2026-12` pull request first.** It points the README's doc links at the private repo and confirms the website doesn't use `docs/` or `archive/`. Rewriting history changes every commit ID, so it would break any pull request that's still open.
+2. **Step 1** below: copy `docs/` and `archive/` (with their history) into the private repo.
+3. **Step 2** below: remove both folders from this repo's history and force-push.
+
+## Step 1: Copy `docs/` and `archive/` into a new private repo (keeps their history)
+
+1. On GitHub, create a new **private** repo named `avemath/BcofADAM-private`. Leave it empty (no README).
 2. On your computer:
 
    ```bash
@@ -17,29 +26,30 @@ This guide moves them to a private repo and then removes them from this repo's h
    # Install git-filter-repo once: https://github.com/newren/git-filter-repo#how-do-i-install-it
    # (on a Mac: brew install git-filter-repo; with Python: pip install git-filter-repo)
 
-   # Keep only docs/ and its history
-   git filter-repo --path docs/
+   # Keep only docs/ and archive/, with their history
+   git filter-repo --path docs/ --path archive/
 
    git remote add origin https://github.com/avemath/BcofADAM-private.git
    git push -u origin main
    ```
 
-3. Open the private repo on GitHub and confirm all eight files are there.
+3. Open the private repo on GitHub and confirm it has the eight files in `docs/` and the whole `archive/` folder (40 files, including the `Ave_CameraRoll` and `Bc_of_ADAM_pics` folders).
 
-## Step 2: Remove `docs/` from this repo's history
+## Step 2: Remove `docs/` and `archive/` from this repo's history
 
-1. Make sure nobody (including the Studio) is saving changes while you do this, and that the `audit-fixes` pull request is merged or closed.
+1. Make sure nobody (including the Studio) is saving changes while you do this, and that the `audit-2026-12` pull request is merged.
 2. Start from a **fresh clone** (git-filter-repo refuses to run on a working copy with other remotes or changes):
 
    ```bash
    git clone https://github.com/avemath/BcofADAM.git bcofadam-clean
    cd bcofadam-clean
 
-   # Remove docs/ from every commit, plus the full cornhole flyers (they show
+   # Remove docs/ and archive/ from every commit, plus the full cornhole flyers (they show
    # personal phone numbers, a Venmo, a PayPal link and the old email) and the
    # Little Explorer Swim ad. The site already stopped using all of these.
    git filter-repo --invert-paths \
      --path docs/ \
+     --path archive/ \
      --path public/images/uploads/cornhole.jpg \
      --path public/images/uploads/cornhole-1.jpg \
      --path public/images/uploads/dadisr.jpg \
@@ -58,21 +68,22 @@ This guide moves them to a private repo and then removes them from this repo's h
    git push --force --tags origin
    ```
 
-3. In the new private repo, keep a copy of `README.md`'s "Our planning docs" table, and in this repo remove that table from `README.md` (it links into `docs/`).
+3. Check that `docs/` and `archive/` are gone: `git log --all --oneline -- docs archive` should print nothing.
 
 ## What will break, and what to check afterward
 
 - **Every commit ID changes.** Anyone with a local copy must re-clone (don't pull into an old copy, or the old history comes back).
-- **README links to `docs/`** will 404 until you remove or repoint them (step 2.3). The Studio guide lives in `docs/`, so share its new private link with the family.
-- **`src/data/layers.ts`** has a code comment pointing to `docs/RESEARCH.md`. It's only a comment; update it to point to the private repo.
-- **The website itself does not use `docs/`.** The build, the Studio (`.pages.yml`) and the deploy workflow don't read anything in it. After the force push, check that the "Deploy site" action runs green and becauseofadam.org still loads.
-- **Old copies are still cached on GitHub.** Closed pull requests (#1 and #2) and anyone who already knows an old commit link can still see the old files. Ask GitHub Support to remove cached views and pull request references: https://support.github.com/request (choose "Remove sensitive data"). GitHub's guide: https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository
+- **README links** already point to `avemath/BcofADAM-private` (done in the `audit-2026-12` pull request). They only work for people who have access to the private repo, so invite the family there, and share the Studio guide's new private link with them.
+- **`src/data/layers.ts`** has a code comment pointing to the research notes. It already points to the private repo.
+- **The website itself does not use `docs/` or `archive/`.** The build, the Studio (`.pages.yml`) and the deploy and link-check workflows don't read anything in them; a test build with both folders deleted produced the same site. After the force push, check that the "Deploy site" action runs green and becauseofadam.org still loads.
+- **The repo gets about 39 MB smaller** once `archive/` is out of the history, so clones are faster.
+- **Old copies are still cached on GitHub.** Closed pull requests (#1 and #2, and any others opened before the rewrite) and anyone who already knows an old commit link can still see the old files. Ask GitHub Support to remove cached views and pull request references: https://support.github.com/request (choose "Remove sensitive data"). GitHub's guide: https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository
 - **Forks:** check the repo's Insights → Forks page. Forks keep their own copy of the old history.
 - **Photos:** family photos in `public/images/uploads/` are public on purpose because they're on the website. Anything uploaded there but never used on a page is still public; delete unused uploads in the Studio.
 
 ## Commit messages that mention private details
 
-These messages would stay visible even after `docs/` is removed, unless you also rewrite them with `--replace-message`:
+These messages would stay visible even after `docs/` and `archive/` are removed, unless you also rewrite them with `--replace-message`:
 
 | Commit | Message | Mentions |
 |---|---|---|
