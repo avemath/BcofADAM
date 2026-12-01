@@ -421,6 +421,19 @@ content:
           - name: policyUrl
             label: Link to the full AAP policy
             type: string
+      - name: events-page
+        label: "Events: invite box"
+        type: file
+        path: src/data/events-page.json
+        format: json
+        fields:
+          - name: inviteTitle
+            label: Heading
+            type: string
+            description: Shows under "Coming up" on the Events page when the only upcoming events are the yearly awareness days (no real place yet). Leave empty to hide the box.
+          - name: inviteText
+            label: A sentence or two under the heading
+            type: text
       - name: about-photo
         label: "About Us: family photo"
         type: file
