@@ -14,6 +14,7 @@ import pediatriciansJson from './pediatricians.json';
 import checklistJson from './checklist.json';
 import quizJson from './quiz.json';
 import flyerJson from './flyer.json';
+import eventsPageJson from './events-page.json';
 
 export interface Fact {
   stat: string;
@@ -171,3 +172,6 @@ export const flyer = {
   cardLead: flyerData.cardLead || 'No single layer is enough, so layer up:',
   cardItems: (flyerData.cardItems ?? []) as string[],
 };
+
+/** The "Want us at your school…" box on the Events page. Shows when no upcoming event has a real place yet. */
+export const eventsPage: { inviteTitle?: string; inviteText?: string } = eventsPageJson;
