@@ -3,6 +3,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import CtaBand from '../components/CtaBand.astro';
 import PageHero from '../components/PageHero.astro';
 import Logo from '../components/Logo.astro';
+import NewsletterForm from '../components/NewsletterForm.astro';
+import { waterWatcher } from '../data/content';
 import { site } from '../data/site';
 import { url } from '../lib/url';
 
@@ -15,6 +17,9 @@ const promises = [
   'If a child is missing, I will check the water first.',
   'I will learn CPR, and I will share what I know with the people I love.',
 ];
+
+// The May reminder needs the newsletter form (Site settings → Newsletter form address) and a heading.
+const showReminder = !!site.newsletterFormAction.trim() && !!waterWatcher.reminderTitle?.trim();
 ---
 
 <BaseLayout
@@ -92,6 +97,21 @@ const promises = [
       </div>
     </div>
   </section>
+
+  {
+    showReminder && (
+      <section class="section section--foam reminder" aria-labelledby="reminder-title">
+        <div class="wrap narrow">
+          <span class="eyebrow">After the pledge</span>
+          <h2 id="reminder-title">{waterWatcher.reminderTitle}</h2>
+          {waterWatcher.reminderText && <p class="lede">{waterWatcher.reminderText}</p>}
+          <div class="reminder__form">
+            <NewsletterForm />
+          </div>
+        </div>
+      </section>
+    )
+  }
 
   <script define:vars={{ siteName: site.name }}>
     const form = document.querySelector('[data-pledge]');
@@ -307,7 +327,15 @@ const promises = [
     color: var(--sun);
   }
 
+  .reminder {
+    padding-block: clamp(40px, 6vw, 72px);
+  }
+  .reminder__form {
+    max-width: 520px;
+    margin-top: 20px;
+  }
   @media print {
+    .reminder,
     :global(.page-hero),
     :global(.skip-link),
     .pledge,
