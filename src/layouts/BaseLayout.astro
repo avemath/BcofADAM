@@ -29,6 +29,8 @@ interface Props {
   /** 'Article' for news posts and stories; everything else is a WebPage. */
   type?: 'WebPage' | 'Article';
   published?: Date;
+  /** When the page's advice was last reviewed (adds dateModified and lastReviewed to the structured data). */
+  lastReviewed?: Date;
   /** Extra structured data for this page, like upcoming events. */
   jsonLd?: Record<string, unknown>[];
   /** Keep this page out of Google even after launch (the 404 page, the print-only checklist). */
@@ -46,6 +48,7 @@ const {
   shareTitle,
   type = 'WebPage',
   published,
+  lastReviewed,
   jsonLd = [],
   noindex = false,
   searchable = true,
@@ -60,7 +63,7 @@ const ld = {
   '@graph': [
     organization(origin, new URL(url('/images/logo-mark-large.png'), Astro.site).href),
     website(origin),
-    page({ origin, url: canonical.href, title: fullTitle, description, image: ogImage, type, published }),
+    page({ origin, url: canonical.href, title: fullTitle, description, image: ogImage, type, published, lastReviewed }),
     ...jsonLd,
   ],
 };

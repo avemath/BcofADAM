@@ -345,7 +345,7 @@ content:
         type: file
         path: src/content/pages/swim-lessons.md
         format: yaml-frontmatter
-        fields: &pageFields
+        fields:
           - name: title
             label: Page title
             type: string
@@ -370,6 +370,14 @@ content:
             type: rich-text
             options:
               format: markdown
+          - name: lastReviewed
+            label: Last reviewed (date)
+            type: date
+            description: The day someone last checked this page's advice and every source link. Shows as "Last reviewed December 2026". Leave empty to hide it.
+          - name: reviewedBy
+            label: Reviewed by (optional)
+            type: string
+            description: For example "Jane Smith, RN, UPMC Altoona". Shows only when filled in.
       - name: isr-program
         label: "ISR Swim Lessons: Dad's story box"
         type: file
@@ -526,11 +534,19 @@ content:
                 label: Where to keep the crop (optional, like "50% 30%" to favor faces near the top)
                 type: string
       - name: survivors-photos
-        label: "Survivors & Families: photos"
+        label: "Survivors & Families: photos and review date"
         type: file
         path: src/data/survivors.json
         format: json
         fields:
+          - name: lastReviewed
+            label: Last reviewed (date)
+            type: date
+            description: The day someone last checked this page's advice and every source link. Shows as "Last reviewed December 2026". Leave empty to hide it.
+          - name: reviewedBy
+            label: Reviewed by (optional)
+            type: string
+            description: For example "Jane Smith, RN, UPMC Altoona". Shows only when filled in.
           - name: photo
             label: Photo at the top of the page
             type: image
@@ -620,19 +636,113 @@ content:
         type: file
         path: src/content/pages/privacy.md
         format: yaml-frontmatter
-        fields: *pageFields
+        fields: &pageFields
+          - name: title
+            label: Page title
+            type: string
+          - name: eyebrow
+            label: Small label above the title
+            type: string
+          - name: lede
+            label: Intro under the title
+            type: text
+          - name: description
+            label: Short description for Google (under 155 characters)
+            type: text
+          - name: image
+            label: Share picture (optional)
+            type: image
+            description: Shows when this page is shared on Facebook or in a text. Leave empty to use the site's share card.
+          - name: imageAlt
+            label: Describe the share picture
+            type: string
+          - name: body
+            label: Page text
+            type: rich-text
+            options:
+              format: markdown
       - name: pennsylvania
         label: Water Safety in Pennsylvania
         type: file
         path: src/content/pages/pennsylvania.md
         format: yaml-frontmatter
-        fields: *pageFields
+        fields:
+          - name: title
+            label: Page title
+            type: string
+          - name: eyebrow
+            label: Small label above the title
+            type: string
+          - name: lede
+            label: Intro under the title
+            type: text
+          - name: description
+            label: Short description for Google (under 155 characters)
+            type: text
+          - name: image
+            label: Share picture (optional)
+            type: image
+            description: Shows when this page is shared on Facebook or in a text. Leave empty to use the site's share card.
+          - name: imageAlt
+            label: Describe the share picture
+            type: string
+          - name: body
+            label: Page text
+            type: rich-text
+            options:
+              format: markdown
+          - name: lastReviewed
+            label: Last reviewed (date)
+            type: date
+            description: The day someone last checked this page's advice and every source link. Shows as "Last reviewed December 2026". Leave empty to hide it.
+          - name: reviewedBy
+            label: Reviewed by (optional)
+            type: string
+            description: For example "Jane Smith, RN, UPMC Altoona". Shows only when filled in.
+          - name: glance
+            label: At a glance (3 to 5 short sentences)
+            type: object
+            list: true
+            description: A box at the top of the page that answers its main question. Use only facts already on the page, and keep the same source for each one. Leave empty to hide the box.
+            fields:
+              - name: text
+                label: Sentence
+                type: text
+              - name: source
+                label: Source name
+                type: string
+              - name: sourceUrl
+                label: Source link
+                type: string
       - name: water-safety-more
-        label: "Water Safety: teens, life jackets, recall and CPR section"
+        label: "Water Safety: review date, At a glance, and the teens, life jackets, recall and CPR section"
         type: file
         path: src/content/pages/water-safety-more.md
         format: yaml-frontmatter
         fields:
+          - name: lastReviewed
+            label: Last reviewed (date)
+            type: date
+            description: The day someone last checked the whole Water Safety page's advice and every source link. Shows as "Last reviewed December 2026". Leave empty to hide it.
+          - name: reviewedBy
+            label: Reviewed by (optional)
+            type: string
+            description: For example "Jane Smith, RN, UPMC Altoona". Shows only when filled in.
+          - name: glance
+            label: At a glance (3 to 5 short sentences)
+            type: object
+            list: true
+            description: A box at the top of the Water Safety page that answers its main question. Use only facts already on the page, and keep the same source for each one. Leave empty to hide the box.
+            fields:
+              - name: text
+                label: Sentence
+                type: text
+              - name: source
+                label: Source name
+                type: string
+              - name: sourceUrl
+                label: Source link
+                type: string
           - name: title
             label: Section heading
             type: string
@@ -958,6 +1068,29 @@ content:
     path: src/data/facts.json
     format: json
     fields:
+      - name: lastReviewed
+        label: "The Facts page: last reviewed (date)"
+        type: date
+        description: The day someone last checked The Facts page's advice and every source link. Shows as "Last reviewed December 2026". Leave empty to hide it.
+      - name: reviewedBy
+        label: "The Facts page: reviewed by (optional)"
+        type: string
+        description: For example "Jane Smith, RN, UPMC Altoona". Shows only when filled in.
+      - name: glance
+        label: "The Facts page: at a glance (3 to 5 short sentences)"
+        type: object
+        list: true
+        description: A box at the top of The Facts page that answers its main question. Use only facts already on the page, and keep the same source for each one. Leave empty to hide the box.
+        fields:
+          - name: text
+            label: Sentence
+            type: text
+          - name: source
+            label: Source name
+            type: string
+          - name: sourceUrl
+            label: Source link
+            type: string
       - name: headline
         label: Home page numbers (one big one with the picture of children, plus three)
         type: object

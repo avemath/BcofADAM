@@ -1,0 +1,82 @@
+---
+/**
+ * "At a glance": a few plain sentences that answer the page's main question, each with
+ * the same source the page uses for it. Written in the Studio; hidden when empty.
+ */
+import ReviewNote from './ReviewNote.astro';
+import type { GlanceItem } from '../lib/review';
+
+interface Props {
+  items: GlanceItem[];
+  lastReviewed?: Date;
+  reviewedBy?: string;
+}
+const { items, lastReviewed, reviewedBy } = Astro.props;
+const uid = Math.random().toString(36).slice(2, 7);
+---
+
+{
+  items.length > 0 && (
+    <aside class="glance" aria-labelledby={`glance-${uid}`} data-otp-skip>
+      <h2 id={`glance-${uid}`} class="glance__title">At a glance</h2>
+      <ul class="glance__list">
+        {items.map((g) => (
+          <li>
+            {g.text}
+            {g.source && (
+              <>
+                {' '}
+                {g.sourceUrl ? (
+                  <a class="source" href={g.sourceUrl} rel="noopener" target="_blank">
+                    ({g.source}
+                    <span class="visually-hidden">, opens in a new tab</span>)
+                  </a>
+                ) : (
+                  <span class="source">({g.source})</span>
+                )}
+              </>
+            )}
+          </li>
+        ))}
+      </ul>
+      <ReviewNote lastReviewed={lastReviewed} reviewedBy={reviewedBy} />
+    </aside>
+  )
+}
+
+<style>
+  .glance {
+    padding: clamp(20px, 3vw, 28px);
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    border-top: 6px solid var(--aqua);
+    background: #fff;
+    box-shadow: var(--shadow);
+  }
+  .glance__title {
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--aqua-text);
+    margin: 0 0 12px;
+  }
+  .glance__list {
+    margin: 0 0 14px;
+    padding-left: 1.2em;
+    display: grid;
+    gap: 8px;
+    font-size: 1.05rem;
+  }
+  .glance__list li::marker {
+    color: var(--aqua-text);
+  }
+  .glance__list .source {
+    font-size: 0.875rem;
+    white-space: normal;
+  }
+  .glance :global(.review-note:empty) {
+    display: none;
+  }
+</style>
