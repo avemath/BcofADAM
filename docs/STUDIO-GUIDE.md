@@ -20,7 +20,7 @@ That's it. From then on, everyone signs in at `/studio` with their email.
 | Section | What you can change |
 |---|---|
 | ⚙️ **Site settings** | Donation link, show/hide the Facebook feed, contact email, social links, 501(c)(3) status, the **launch** switch |
-| 🏠 **Home page** | The intro, the "Meet Adam" text, Adam's photo, the quote under the clock |
+| 🏠 **Home page** | The intro, the hero photo, the "Meet Adam" text, Adam's photo and Mom's quote, the layers heading, and the line above "Next up" |
 | 🌙 **Water Safety: not just pools, not just summer** | The "Not just pools. Not just summer." section on the Water Safety page: the words that flip by, the eight cards (bathtub, winter clothes…) and Mom's quote. Its heading and intro also show on the home page |
 | 📄 **Pages** | Adam's Story, ISR Swim Lessons (and Dad's story box), Privacy policy |
 | 🎣 **Events & fundraisers** | Add a fishing rodeo, cornhole tournament or any event, with photos and results |
