@@ -174,5 +174,34 @@
         }
       ]
     }
+  ],
+  "lastReviewed": "",
+  "reviewedBy": "",
+  "glance": [
+    {
+      "text": "Drowning is the leading cause of death for children ages 1–4.",
+      "source": "CDC",
+      "sourceUrl": "https://www.cdc.gov/drowning/data-research/facts/index.html"
+    },
+    {
+      "text": "In the U.S., more than 4,500 lives are lost to unintentional drowning each year (2020–2022).",
+      "source": "CDC Vital Signs, 2024",
+      "sourceUrl": "https://www.cdc.gov/vitalsigns/drowning/index.html"
+    },
+    {
+      "text": "Many more children survive. There are more than 8,000 emergency department visits for nonfatal drowning each year (2012–2021 average).",
+      "source": "CDC",
+      "sourceUrl": "https://www.cdc.gov/drowning/data-research/facts/index.html"
+    },
+    {
+      "text": "Drowning happens in seconds and is often silent. Young children can drown in an inch or two of water.",
+      "source": "American Academy of Pediatrics",
+      "sourceUrl": "https://www.healthychildren.org/English/safety-prevention/at-play/Pages/Water-Safety-And-Young-Children.aspx"
+    },
+    {
+      "text": "A fence that isolates the pool on all four sides lowers the odds of drowning by 83%, compared with three-sided fencing.",
+      "source": "Cochrane review (Thompson & Rivara)",
+      "sourceUrl": "https://www.cochrane.org/evidence/CD001047_fencing-which-completely-encloses-all-sides-swimming-pool-and-isolates-it-home-effective-preventing"
+    }
   ]
 }

@@ -6,6 +6,9 @@ import PageHero from '../components/PageHero.astro';
 import OnThisPage from '../components/OnThisPage.astro';
 import { prose } from '../lib/prose';
 import { withAge } from '../lib/age';
+import AtAGlance from '../components/AtAGlance.astro';
+import ReviewNote from '../components/ReviewNote.astro';
+import { review } from '../lib/review';
 
 interface Props {
   slug: string;
@@ -21,6 +24,7 @@ const lede = withAge(entry.data.lede);
 const description = withAge(entry.data.description);
 
 const html = prose(entry.rendered?.html);
+const checked = review(entry.data);
 ---
 
 <BaseLayout
@@ -29,12 +33,22 @@ const html = prose(entry.rendered?.html);
   image={image || undefined}
   imageAlt={imageAlt || undefined}
   type={Astro.props.type}
+  lastReviewed={checked.lastReviewed}
 >
   <PageHero eyebrow={eyebrow} title={title} lede={lede} />
   {Astro.props.toc !== false && <OnThisPage />}
   <section class="section" style="padding-top: clamp(40px, 6vw, 72px)">
     <div class="wrap prose-layout">
       <article class="prose">
+        {
+          checked.glance.length > 0 ? (
+            <div class="prose-glance">
+              <AtAGlance items={checked.glance} lastReviewed={checked.lastReviewed} reviewedBy={checked.reviewedBy} />
+            </div>
+          ) : (
+            <ReviewNote lastReviewed={checked.lastReviewed} reviewedBy={checked.reviewedBy} />
+          )
+        }
         <Fragment set:html={html} />
       </article>
       <slot />
@@ -53,6 +67,12 @@ const html = prose(entry.rendered?.html);
       grid-template-columns: minmax(0, 1fr) 320px;
       align-items: start;
     }
+  }
+  .prose-glance {
+    margin-bottom: 2.5rem;
+  }
+  .prose-layout :global(.review-note) {
+    margin-bottom: 1.5rem;
   }
   .prose-layout :global(.todo) {
     margin: 1.5em 0;

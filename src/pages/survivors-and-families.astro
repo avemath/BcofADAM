@@ -8,7 +8,8 @@ import OnThisPage from '../components/OnThisPage.astro';
 import CtaBand from '../components/CtaBand.astro';
 import PhotoFrame from '../components/PhotoFrame.astro';
 import { nonfatal, survivorsPhotos, album } from '../data/content';
-import { survivorResources } from '../data/content';
+import { survivorResources, survivorsReview } from '../data/content';
+import ReviewNote from '../components/ReviewNote.astro';
 import { url } from '../lib/url';
 
 // The "Life goes on" photos, in the order the family set them in the Studio.
@@ -54,6 +55,7 @@ const realities: { title: string; body: string; quote?: string; by?: string }[] 
 <BaseLayout
   title="Survivors & Families"
   description="Nonfatal drowning can change a child’s life forever. Information and support for survivors of nonfatal drowning and the families who love them."
+  lastReviewed={survivorsReview.lastReviewed}
 >
   <PageHero
     eyebrow="Nonfatal drowning"
@@ -148,6 +150,9 @@ const realities: { title: string; body: string; quote?: string; by?: string }[] 
           }
         </ul>
         <p class="nf-more"><a href={url('/the-facts#nonfatal-drowning')}>More drowning facts, with sources</a></p>
+        {(survivorsReview.lastReviewed || survivorsReview.reviewedBy) && (
+          <div class="nf-review"><ReviewNote lastReviewed={survivorsReview.lastReviewed} reviewedBy={survivorsReview.reviewedBy} /></div>
+        )}
         </div>
       </div>
     </div>
@@ -344,6 +349,9 @@ const realities: { title: string; body: string; quote?: string; by?: string }[] 
     padding-left: 1.2em;
     display: grid;
     gap: 10px;
+  }
+  .nf-review {
+    margin-top: 12px;
   }
   .resource-list {
     list-style: none;

@@ -1,0 +1,35 @@
+---
+/**
+ * "Last reviewed December 2026 · Reviewed by …". Each part shows only when it's filled in
+ * the Studio, and the whole line hides when both are empty.
+ */
+import { reviewMonth } from '../lib/review';
+
+interface Props {
+  lastReviewed?: Date;
+  reviewedBy?: string;
+}
+const { lastReviewed, reviewedBy = '' } = Astro.props;
+const parts = [
+  lastReviewed && `Last reviewed ${reviewMonth(lastReviewed)}`,
+  reviewedBy.trim() && `Reviewed by ${reviewedBy.trim()}`,
+].filter(Boolean);
+---
+
+{
+  parts.length > 0 && (
+    <p class="review-note">
+      {lastReviewed ? <time datetime={lastReviewed.toISOString().slice(0, 10)}>{parts[0]}</time> : parts[0]}
+      {parts[1] && <> · {parts[1]}</>}
+    </p>
+  )
+}
+
+<style>
+  .review-note {
+    margin: 0;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+</style>

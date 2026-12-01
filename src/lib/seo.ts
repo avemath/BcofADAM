@@ -38,7 +38,10 @@ export function page(opts: {
   image: string;
   type: 'WebPage' | 'Article';
   published?: Date;
+  /** When the family last checked the page's advice and sources. */
+  lastReviewed?: Date;
 }): Json {
+  const day = (d: Date) => d.toISOString().slice(0, 10);
   const base = {
     '@id': `${opts.url}#page`,
     url: opts.url,
@@ -48,6 +51,7 @@ export function page(opts: {
     inLanguage: 'en-US',
     isPartOf: { '@id': `${opts.origin}/#website` },
     publisher: { '@id': `${opts.origin}/#organization` },
+    ...(opts.lastReviewed && { dateModified: day(opts.lastReviewed) }),
   };
   if (opts.type === 'Article') {
     return {
@@ -59,7 +63,8 @@ export function page(opts: {
       ...(opts.published && { datePublished: opts.published.toISOString() }),
     };
   }
-  return { '@type': 'WebPage', ...base };
+  // lastReviewed belongs to WebPage in schema.org, so articles only get dateModified.
+  return { '@type': 'WebPage', ...base, ...(opts.lastReviewed && { lastReviewed: day(opts.lastReviewed) }) };
 }
 
 export function website(origin: string): Json {

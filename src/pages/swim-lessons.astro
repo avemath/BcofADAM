@@ -9,14 +9,17 @@ import PediatriciansSay from '../components/PediatriciansSay.astro';
 import { isr } from '../data/content';
 import { url } from '../lib/url';
 import { prose } from '../lib/prose';
+import ReviewNote from '../components/ReviewNote.astro';
+import { review } from '../lib/review';
 
 const entry = await getEntry('pages', 'swim-lessons');
 if (!entry) throw new Error('Missing src/content/pages/swim-lessons.md');
 const html = prose(entry.rendered?.html);
 const { title, lede, description, image, imageAlt } = entry.data;
+const checked = review(entry.data);
 ---
 
-<BaseLayout title={title} description={description || lede} image={image || undefined} imageAlt={imageAlt || undefined}>
+<BaseLayout title={title} description={description || lede} image={image || undefined} imageAlt={imageAlt || undefined} lastReviewed={checked.lastReviewed}>
   <PageHero eyebrow="ISR self-rescue lessons" title="The lesson Adam never got." lede={lede}>
     <div class="btn-row">
       <a class="btn" href="#find">Find an ISR instructor near you</a>
@@ -28,6 +31,7 @@ const { title, lede, description, image, imageAlt } = entry.data;
   <section class="section" style="padding-top: clamp(40px, 6vw, 72px)">
     <div class="wrap isr-layout">
       <div class="isr-main">
+        <ReviewNote lastReviewed={checked.lastReviewed} reviewedBy={checked.reviewedBy} />
         <article class="prose" set:html={html} />
       </div>
 

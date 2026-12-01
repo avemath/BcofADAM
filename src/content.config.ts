@@ -25,6 +25,15 @@ const pages = defineCollection({
     imageAlt: text(),
     /** Optional audio recording (Avery reading the story). */
     audio: text(),
+    /** When someone last checked this page's advice and sources (shown as "Last reviewed December 2026"). */
+    lastReviewed: optionalDate(),
+    /** Who checked it, like "Jane Smith, RN, UPMC Altoona". Shown only when filled in. */
+    reviewedBy: text(),
+    /** "At a glance": a few plain sentences, each with its source, shown at the top of the page. */
+    glance: z
+      .array(z.object({ text: text(), source: text(), sourceUrl: text() }))
+      .nullish()
+      .transform((v) => v ?? []),
   }),
 });
 
