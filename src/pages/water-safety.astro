@@ -11,16 +11,22 @@ import { anywhere } from '../data/content';
 import { url } from '../lib/url';
 import { prose } from '../lib/prose';
 import { getEntry } from 'astro:content';
+import AtAGlance from '../components/AtAGlance.astro';
+import ReviewNote from '../components/ReviewNote.astro';
+import { review } from '../lib/review';
 
 // Teens, life jackets, the pool recall and CPR (Studio → Pages → Water Safety: teens, life jackets, recall and CPR section).
 // It used to be its own page; its headings sit one level down here, under the section heading.
 const more = await getEntry('pages', 'water-safety-more');
+// Its frontmatter also holds the whole page's review date and "At a glance" box.
+const checked = review(more?.data);
 const moreHtml = prose(more?.rendered?.html).replace(/<(\/?)h2\b/g, '<$1h3');
 ---
 
 <BaseLayout
   title="Water Safety: Layers of Protection"
   description="No single layer is enough. Learn the layers of protection, from supervision and fences to alarms, life jackets and CPR, that keep kids safe around water."
+  lastReviewed={checked.lastReviewed}
 >
   <PageHero
     eyebrow="Layers of protection"
@@ -49,6 +55,13 @@ const moreHtml = prose(more?.rendered?.html).replace(/<(\/?)h2\b/g, '<$1h3');
       </nav>
 
       <div class="layers-list">
+        {
+          checked.glance.length > 0 ? (
+            <AtAGlance items={checked.glance} lastReviewed={checked.lastReviewed} reviewedBy={checked.reviewedBy} />
+          ) : (
+            <ReviewNote lastReviewed={checked.lastReviewed} reviewedBy={checked.reviewedBy} />
+          )
+        }
         <blockquote class="family-quote reveal">
           <p>
             “I picked out the safest sleepers and car seats. I had baby gates, cabinet locks and door alarms. … A four-sided

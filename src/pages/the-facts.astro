@@ -3,13 +3,16 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import OnThisPage from '../components/OnThisPage.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { factGroups } from '../data/content';
+import { factGroups, factsReview } from '../data/content';
+import AtAGlance from '../components/AtAGlance.astro';
+import ReviewNote from '../components/ReviewNote.astro';
 import { url } from '../lib/url';
 ---
 
 <BaseLayout
   title="The Facts About Drowning"
   description="Drowning is the leading cause of death for children ages 1–4. The facts about child drowning and nonfatal drowning, with sources."
+  lastReviewed={factsReview.lastReviewed}
 >
   <PageHero
     eyebrow="The facts"
@@ -20,6 +23,19 @@ import { url } from '../lib/url';
 
   <section class="section" style="padding-top: clamp(40px, 6vw, 72px)">
     <div class="wrap">
+      {
+        factsReview.glance.length > 0 ? (
+          <div class="facts-glance">
+            <AtAGlance items={factsReview.glance} lastReviewed={factsReview.lastReviewed} reviewedBy={factsReview.reviewedBy} />
+          </div>
+        ) : (
+          (factsReview.lastReviewed || factsReview.reviewedBy) && (
+            <div class="facts-glance">
+              <ReviewNote lastReviewed={factsReview.lastReviewed} reviewedBy={factsReview.reviewedBy} />
+            </div>
+          )
+        )
+      }
       {
         factGroups.map((g) => (
           <div class="fact-group">
@@ -61,6 +77,10 @@ import { url } from '../lib/url';
 </BaseLayout>
 
 <style>
+  .facts-glance {
+    max-width: 760px;
+    margin-bottom: clamp(40px, 6vw, 64px);
+  }
   .fact-group {
     margin-bottom: clamp(56px, 8vw, 96px);
   }
