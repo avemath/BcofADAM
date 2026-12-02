@@ -165,17 +165,17 @@ content:
         label: Caption under that photo
         type: string
       - name: timeCompare
-        label: "\"Meet Adam\": how long he was out of sight"
+        label: "Clock band: how long Adam was out of sight"
         type: string
-        description: The first line of the box under the "Meet Adam" paragraphs.
+        description: Shows beside the big clock near the bottom of the home page, which counts how long the visitor has been reading.
       - name: familyQuote
-        label: "\"Meet Adam\": quote in that box"
+        label: "Clock band: quote under the clock"
         type: string
       - name: familyQuoteBy
         label: Who said it
         type: string
       - name: hopeTurn
-        label: "\"Meet Adam\": hopeful line after the quote"
+        label: "Clock band: hopeful line after the quote"
         type: string
       - name: layersTitle
         label: "Layers of protection: heading"
