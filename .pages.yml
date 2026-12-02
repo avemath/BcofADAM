@@ -165,17 +165,26 @@ content:
         label: Caption under that photo
         type: string
       - name: timeCompare
-        label: Line under the clock
+        label: "\"Meet Adam\": how long he was out of sight"
         type: string
+        description: The first line of the box under the "Meet Adam" paragraphs.
       - name: familyQuote
-        label: Big quote
+        label: "\"Meet Adam\": quote in that box"
         type: string
       - name: familyQuoteBy
         label: Who said it
         type: string
       - name: hopeTurn
-        label: Hopeful line after the quote
+        label: "\"Meet Adam\": hopeful line after the quote"
         type: string
+      - name: layersTitle
+        label: "Layers of protection: heading"
+        type: string
+        description: The dark section with the seven layers. Leave empty for "No single layer is enough."
+      - name: layersLede
+        label: "Layers of protection: line under the heading"
+        type: text
+        description: Leave empty to show no line. The "Not just pools. Not just summer." words below it come from the Water Safety "Anywhere, anytime" section.
       - name: tonightTitle
         label: "\"Things to do tonight\" heading"
         type: string
@@ -186,6 +195,10 @@ content:
         label: Things to do tonight (keep them quick)
         type: string
         list: true
+      - name: eventsLede
+        label: "\"Next up\": line above the event"
+        type: text
+        description: Shown above the next event near the bottom of the home page. Keep it true for any time of year, or update it when you add an event. Leave empty to show no line.
 
   - name: scenarios
     label: "🏠 Home page: Where will the kids be?"
@@ -332,7 +345,7 @@ content:
         type: file
         path: src/content/pages/swim-lessons.md
         format: yaml-frontmatter
-        fields: &pageFields
+        fields:
           - name: title
             label: Page title
             type: string
@@ -357,6 +370,14 @@ content:
             type: rich-text
             options:
               format: markdown
+          - name: lastReviewed
+            label: Last reviewed (date)
+            type: date
+            description: The day someone last checked this page's advice and every source link. Shows as "Last reviewed December 2026". Leave empty to hide it.
+          - name: reviewedBy
+            label: Reviewed by (optional)
+            type: string
+            description: For example "Jane Smith, RN, UPMC Altoona". Shows only when filled in.
       - name: isr-program
         label: "ISR Swim Lessons: Dad's story box"
         type: file
@@ -408,6 +429,32 @@ content:
           - name: policyUrl
             label: Link to the full AAP policy
             type: string
+      - name: water-watcher-page
+        label: "Water Watcher pledge: May reminder sign-up"
+        type: file
+        path: src/data/water-watcher.json
+        format: json
+        fields:
+          - name: reminderTitle
+            label: Heading
+            type: string
+            description: Shows under the pledge only once the newsletter form is set up (Site settings, Newsletter form address). Leave empty to hide it.
+          - name: reminderText
+            label: A sentence or two under the heading
+            type: text
+      - name: events-page
+        label: "Events: invite box"
+        type: file
+        path: src/data/events-page.json
+        format: json
+        fields:
+          - name: inviteTitle
+            label: Heading
+            type: string
+            description: Shows under "Coming up" on the Events page when the only upcoming events are the yearly awareness days (no real place yet). Leave empty to hide the box.
+          - name: inviteText
+            label: A sentence or two under the heading
+            type: text
       - name: about-photo
         label: "About Us: family photo"
         type: file
@@ -500,11 +547,19 @@ content:
                 label: Where to keep the crop (optional, like "50% 30%" to favor faces near the top)
                 type: string
       - name: survivors-photos
-        label: "Survivors & Families: photos"
+        label: "Survivors & Families: photos and review date"
         type: file
         path: src/data/survivors.json
         format: json
         fields:
+          - name: lastReviewed
+            label: Last reviewed (date)
+            type: date
+            description: The day someone last checked this page's advice and every source link. Shows as "Last reviewed December 2026". Leave empty to hide it.
+          - name: reviewedBy
+            label: Reviewed by (optional)
+            type: string
+            description: For example "Jane Smith, RN, UPMC Altoona". Shows only when filled in.
           - name: photo
             label: Photo at the top of the page
             type: image
@@ -594,19 +649,113 @@ content:
         type: file
         path: src/content/pages/privacy.md
         format: yaml-frontmatter
-        fields: *pageFields
+        fields: &pageFields
+          - name: title
+            label: Page title
+            type: string
+          - name: eyebrow
+            label: Small label above the title
+            type: string
+          - name: lede
+            label: Intro under the title
+            type: text
+          - name: description
+            label: Short description for Google (under 155 characters)
+            type: text
+          - name: image
+            label: Share picture (optional)
+            type: image
+            description: Shows when this page is shared on Facebook or in a text. Leave empty to use the site's share card.
+          - name: imageAlt
+            label: Describe the share picture
+            type: string
+          - name: body
+            label: Page text
+            type: rich-text
+            options:
+              format: markdown
       - name: pennsylvania
         label: Water Safety in Pennsylvania
         type: file
         path: src/content/pages/pennsylvania.md
         format: yaml-frontmatter
-        fields: *pageFields
+        fields:
+          - name: title
+            label: Page title
+            type: string
+          - name: eyebrow
+            label: Small label above the title
+            type: string
+          - name: lede
+            label: Intro under the title
+            type: text
+          - name: description
+            label: Short description for Google (under 155 characters)
+            type: text
+          - name: image
+            label: Share picture (optional)
+            type: image
+            description: Shows when this page is shared on Facebook or in a text. Leave empty to use the site's share card.
+          - name: imageAlt
+            label: Describe the share picture
+            type: string
+          - name: body
+            label: Page text
+            type: rich-text
+            options:
+              format: markdown
+          - name: lastReviewed
+            label: Last reviewed (date)
+            type: date
+            description: The day someone last checked this page's advice and every source link. Shows as "Last reviewed December 2026". Leave empty to hide it.
+          - name: reviewedBy
+            label: Reviewed by (optional)
+            type: string
+            description: For example "Jane Smith, RN, UPMC Altoona". Shows only when filled in.
+          - name: glance
+            label: At a glance (3 to 5 short sentences)
+            type: object
+            list: true
+            description: A box at the top of the page that answers its main question. Use only facts already on the page, and keep the same source for each one. Leave empty to hide the box.
+            fields:
+              - name: text
+                label: Sentence
+                type: text
+              - name: source
+                label: Source name
+                type: string
+              - name: sourceUrl
+                label: Source link
+                type: string
       - name: water-safety-more
-        label: "Water Safety: teens, life jackets, recall and CPR section"
+        label: "Water Safety: review date, At a glance, and the teens, life jackets, recall and CPR section"
         type: file
         path: src/content/pages/water-safety-more.md
         format: yaml-frontmatter
         fields:
+          - name: lastReviewed
+            label: Last reviewed (date)
+            type: date
+            description: The day someone last checked the whole Water Safety page's advice and every source link. Shows as "Last reviewed December 2026". Leave empty to hide it.
+          - name: reviewedBy
+            label: Reviewed by (optional)
+            type: string
+            description: For example "Jane Smith, RN, UPMC Altoona". Shows only when filled in.
+          - name: glance
+            label: At a glance (3 to 5 short sentences)
+            type: object
+            list: true
+            description: A box at the top of the Water Safety page that answers its main question. Use only facts already on the page, and keep the same source for each one. Leave empty to hide the box.
+            fields:
+              - name: text
+                label: Sentence
+                type: text
+              - name: source
+                label: Source name
+                type: string
+              - name: sourceUrl
+                label: Source link
+                type: string
           - name: title
             label: Section heading
             type: string
@@ -932,6 +1081,29 @@ content:
     path: src/data/facts.json
     format: json
     fields:
+      - name: lastReviewed
+        label: "The Facts page: last reviewed (date)"
+        type: date
+        description: The day someone last checked The Facts page's advice and every source link. Shows as "Last reviewed December 2026". Leave empty to hide it.
+      - name: reviewedBy
+        label: "The Facts page: reviewed by (optional)"
+        type: string
+        description: For example "Jane Smith, RN, UPMC Altoona". Shows only when filled in.
+      - name: glance
+        label: "The Facts page: at a glance (3 to 5 short sentences)"
+        type: object
+        list: true
+        description: A box at the top of The Facts page that answers its main question. Use only facts already on the page, and keep the same source for each one. Leave empty to hide the box.
+        fields:
+          - name: text
+            label: Sentence
+            type: text
+          - name: source
+            label: Source name
+            type: string
+          - name: sourceUrl
+            label: Source link
+            type: string
       - name: headline
         label: Home page numbers (one big one with the picture of children, plus three)
         type: object

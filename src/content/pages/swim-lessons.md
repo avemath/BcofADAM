@@ -3,6 +3,8 @@ title: ISR Swim Lessons
 eyebrow: Infant Swimming Resource (ISR)
 lede: ISR teaches babies and toddlers to roll onto their backs, float and breathe if they ever end up in the water alone. When Adam was a baby, the nearest instructor was two hours from our house. Now our dad is one.
 description: What Infant Swimming Resource (ISR) self-rescue lessons are, why they matter so much to our family, and how to find a certified ISR instructor near you.
+lastReviewed: ""
+reviewedBy: ""
 ---
 
 ## Two hours away

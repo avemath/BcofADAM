@@ -14,6 +14,9 @@ import pediatriciansJson from './pediatricians.json';
 import checklistJson from './checklist.json';
 import quizJson from './quiz.json';
 import flyerJson from './flyer.json';
+import eventsPageJson from './events-page.json';
+import waterWatcherJson from './water-watcher.json';
+import { review } from '../lib/review';
 
 export interface Fact {
   stat: string;
@@ -171,3 +174,14 @@ export const flyer = {
   cardLead: flyerData.cardLead || 'No single layer is enough, so layer up:',
   cardItems: (flyerData.cardItems ?? []) as string[],
 };
+
+/** The "Want us at your school…" box on the Events page. Shows when no upcoming event has a real place yet. */
+export const eventsPage: { inviteTitle?: string; inviteText?: string } = eventsPageJson;
+
+/** "Last reviewed" and "At a glance" for The Facts (Studio → Statistics). */
+export const factsReview = review(factsJson);
+/** "Last reviewed" for Survivors & Families (Studio → Pages → Survivors & Families). */
+export const survivorsReview = review(survivorsJson);
+
+/** The "Remind me every May" sign-up on the Water Watcher page. Shows only when the newsletter form is set up. */
+export const waterWatcher: { reminderTitle?: string; reminderText?: string } = waterWatcherJson;

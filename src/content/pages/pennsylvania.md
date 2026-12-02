@@ -3,6 +3,24 @@ title: Water Safety in Pennsylvania
 eyebrow: Close to home
 lede: Pools aren’t the only water here. Lakes, rivers, creeks, cold water and winter ice mean Pennsylvania families need a few extra layers.
 description: Pennsylvania water risks for families, from lakes and rivers near Blair County to cold water, ice, flash floods, life jacket rules and backyard pools.
+lastReviewed: ""
+reviewedBy: ""
+glance:
+  - text: In 2024, 108 Pennsylvanians died from accidental drowning. Thirteen of them were children under 5.
+    source: Pennsylvania Department of Health
+    sourceUrl: https://www.pa.gov/content/dam/copapwp-pagov/en/health/documents/topics/healthstatistics/vitalstatistics/pavitalstatistics/documents/pa_vital_statistics_death_2024.pdf
+  - text: A warm day doesn’t mean warm water. When water is colder than 70°F, falling in can cause cold water shock.
+    source: Pennsylvania Fish & Boat Commission
+    sourceUrl: https://www.pa.gov/agencies/fishandboat/boating/regulations/cold-weather-life-jacket
+  - text: From November 1 to April 30, everyone on a boat under 16 feet, or in any canoe, kayak or paddleboard, must wear a life jacket.
+    source: Pennsylvania Fish & Boat Commission
+    sourceUrl: https://www.pa.gov/agencies/fishandboat/boating/regulations/cold-weather-life-jacket
+  - text: All year, children 12 and under must wear a life jacket on any boat 20 feet or shorter while it’s moving, and in every canoe, kayak and paddleboard.
+    source: Pennsylvania Fish & Boat Commission
+    sourceUrl: https://www.pa.gov/agencies/fishandboat/boating/basics/equipment/life-jackets
+  - text: Just 6 inches of fast-moving flood water can knock over an adult. After heavy rain, keep kids away from creeks, ditches and storm drains.
+    source: National Weather Service
+    sourceUrl: https://www.weather.gov/safety/flood-turn-around-dont-drown
 ---
 
 ## Drowning in Pennsylvania

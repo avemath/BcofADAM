@@ -3,6 +3,24 @@ title: Teens, life jackets, CPR and the pool recall
 eyebrow: More ways to stay safe
 lede: The layers don’t retire when the toddler years end. What changes for teens, how to pick a life jacket that works, a pool recall to check tonight, and where to learn CPR.
 description: Water safety for teens, how to choose a life jacket, the above-ground pool recall, and where to learn CPR.
+lastReviewed: ""
+reviewedBy: ""
+glance:
+  - text: No single layer is enough. Use as many layers of protection as you can, every time.
+    source: American Academy of Pediatrics, 2026
+    sourceUrl: https://www.healthychildren.org/English/news/Pages/AAP-releases-updated-drowning-prevention-recommendations.aspx
+  - text: Name one adult as the Water Watcher, and keep toddlers and weak swimmers within arm’s reach.
+    source: American Academy of Pediatrics, 2026
+    sourceUrl: https://www.healthychildren.org/English/news/Pages/AAP-releases-updated-drowning-prevention-recommendations.aspx
+  - text: Fence the pool on all four sides, with a gate that closes and latches by itself. The house should not be one of the sides.
+    source: CPSC Safety Barrier Guidelines
+    sourceUrl: https://www.cpsc.gov/s3fs-public/pdfs/blk_media_SafetyBarrierGuidelinesResPools.pdf
+  - text: Put alarms on every door that opens toward the pool, test them with the door pulled almost shut, and keep them on when you have guests.
+    source: CPSC Safety Barrier Guidelines
+    sourceUrl: https://www.cpsc.gov/s3fs-public/pdfs/blk_media_SafetyBarrierGuidelinesResPools.pdf
+  - text: Learn infant and child CPR. If a child is missing, check the water first and call 911.
+    source: American Academy of Pediatrics, 2026
+    sourceUrl: https://www.healthychildren.org/English/news/Pages/AAP-releases-updated-drowning-prevention-recommendations.aspx
 ---
 
 ## Teens and older kids
