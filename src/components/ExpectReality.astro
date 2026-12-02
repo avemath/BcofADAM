@@ -15,7 +15,7 @@ const pairs = expect.map((e, i) => [e, reality[i]] as const).filter(([e, r]) => 
 {
   pairs.length > 0 && (
     <section class="section expect" aria-labelledby="expect-title" data-expect>
-      <div class="wrap narrow">
+      <div class="wrap expect__wrap">
         <span class="eyebrow">June 5, 2017</span>
         <h2 id="expect-title">What people picture. What happened.</h2>
         <div class="expect__toggle" role="group" aria-label="Show">
@@ -33,6 +33,21 @@ const pairs = expect.map((e, i) => [e, reality[i]] as const).filter(([e, r]) => 
               <li>{r}</li>
             ))}
           </ol>
+          {/* 900px and wider: both lists side by side, matched line by line. Like the swapping lists,
+              it's hidden from screen readers, which get the paired list below at every width. */}
+          <div class="expect__both" aria-hidden="true">
+            <p class="expect__head">What people picture</p>
+            <p class="expect__head expect__head--reality">What happened</p>
+            {pairs.map(([e, r], i) => (
+              <div class="expect__row">
+                <p class="expect__myth">
+                  <span class="expect__n">{i + 1}.</span>
+                  {e}
+                </p>
+                <p class="expect__fact">{r}</p>
+              </div>
+            ))}
+          </div>
           <ol class="visually-hidden">
             {pairs.map(([e, r]) => (
               <li>
@@ -156,7 +171,80 @@ const pairs = expect.map((e, i) => [e, reality[i]] as const).filter(([e, r]) => 
       animation: none;
     }
   }
+  .expect__both {
+    display: none;
+  }
+  /* Wide screens: no tabs. The myths sit on the left, quiet; what happened sits on the right, in bold. */
+  @media (min-width: 900px) {
+    .expect__wrap {
+      max-width: 1080px;
+    }
+    .expect__toggle,
+    .expect__list {
+      display: none !important;
+    }
+    .expect__lists {
+      min-height: 0;
+    }
+    .expect__both {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      column-gap: 40px;
+      margin-top: 12px;
+    }
+    .expect__row {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: subgrid;
+      align-items: baseline;
+      padding-block: 14px;
+      border-top: 1px solid var(--line);
+    }
+    .expect__row:last-child {
+      border-bottom: 1px solid var(--line);
+    }
+    .expect__head {
+      margin: 0 0 6px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+    .expect__head--reality {
+      padding-left: 20px;
+      color: var(--ocean);
+    }
+    .expect__myth,
+    .expect__fact {
+      margin: 0;
+      font-family: var(--font-display);
+      line-height: 1.25;
+    }
+    .expect__myth {
+      position: relative;
+      padding-left: 1.8em;
+      font-size: 1.35rem;
+      color: var(--ink-soft);
+    }
+    .expect__n {
+      position: absolute;
+      left: 0;
+      font-family: var(--font-body);
+      font-size: 0.85em;
+      font-weight: 700;
+      color: var(--aqua-text);
+    }
+    .expect__fact {
+      padding-left: 20px;
+      border-left: 4px solid var(--sun);
+      font-size: clamp(1.45rem, 0.8vw + 1rem, 1.75rem);
+      font-weight: 600;
+      color: var(--ocean);
+    }
+  }
   .expect__foot {
+    max-width: 72ch;
     margin-top: 20px;
     font-size: 0.92rem;
     color: var(--ink-soft);

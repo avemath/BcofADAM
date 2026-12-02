@@ -282,8 +282,30 @@ a:hover {
 .btn-row {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 12px;
   margin-top: 1.75rem;
+}
+/* A second action beside a button: a plain link with an arrow, still a 44px target. */
+.go-link {
+  display: inline-block;
+  padding-block: 10px;
+  line-height: 1.5;
+  font-weight: 700;
+  text-underline-offset: 4px;
+}
+.go-link::after {
+  content: '→';
+  content: '→' / '';
+  display: inline-block;
+  margin-left: 0.35em;
+  transition: transform 0.2s ease;
+}
+.btn-row:has(.go-link) {
+  column-gap: 24px;
+}
+.go-link:hover::after {
+  transform: translateX(3px);
 }
 
 /* ---------- Cards ---------- */

@@ -1,0 +1,108 @@
+---
+/**
+ * "Back to top" in the bottom corner. Only on long pages (more than about 4 screens tall), and only
+ * after scrolling past the first 2 screens. It's a real link, so it works with a keyboard and screen
+ * readers read it as "Back to top, link". Going up moves keyboard focus to the top of the page too,
+ * so the next Tab lands on "Skip to content". Scrolls smoothly unless the visitor asked for less motion.
+ *
+ * Nothing else sits fixed at the bottom of the screen (the season note runs at the top of the home
+ * page, and the site has no cookie banner), so it can't cover them. If a bottom banner is ever added,
+ * give it data-bottom-banner and this button moves up above it.
+ */
+---
+
+<a class="to-top" href="#top" data-to-top hidden>
+  <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
+    <path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  </svg>
+  Back to top
+</a>
+
+<script>
+  const link = document.querySelector<HTMLAnchorElement>('[data-to-top]');
+  const top = document.getElementById('top');
+  if (link && top) {
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const screen = window.innerHeight;
+      const long = document.documentElement.scrollHeight > screen * 4;
+      const show = long && window.scrollY > screen * 2;
+      // Keep focus where it is: hide only when it isn't the focused element.
+      if (!show && document.activeElement === link) return;
+      link.hidden = !show;
+      // Sit above anything fixed to the bottom of the screen.
+      let lift = 0;
+      document.querySelectorAll<HTMLElement>('[data-bottom-banner]').forEach((b) => {
+        if (!b.hidden && b.offsetParent !== null) lift = Math.max(lift, window.innerHeight - b.getBoundingClientRect().top);
+      });
+      link.style.setProperty('--lift', `${Math.max(0, lift)}px`);
+    };
+    const queue = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    addEventListener('scroll', queue, { passive: true });
+    addEventListener('resize', queue);
+    update();
+
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: calm.matches ? 'auto' : 'smooth' });
+      top.focus({ preventScroll: true });
+      if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    });
+  }
+</script>
+
+<style>
+  .to-top {
+    position: fixed;
+    right: max(16px, env(safe-area-inset-right));
+    bottom: calc(max(16px, env(safe-area-inset-bottom)) + var(--lift, 0px));
+    z-index: 45;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 8px 16px;
+    border: 2px solid #fff;
+    border-radius: 999px;
+    background: var(--deep);
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 10px 24px -10px rgb(4 29 43 / 0.6);
+    animation: to-top-in 0.2s ease both;
+  }
+  .to-top:hover {
+    color: #fff;
+    background: var(--ocean);
+  }
+  .to-top:focus-visible {
+    outline: 3px solid var(--sun);
+    outline-offset: 3px;
+  }
+  @keyframes to-top-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .to-top {
+      animation: none;
+    }
+  }
+  /* Without JavaScript it can't tell how long the page is, so it stays hidden. While the phone menu is open, too. */
+  :global(html:not(.js)) .to-top,
+  :global(html.menu-open) .to-top {
+    display: none;
+  }
+  @media print {
+    .to-top {
+      display: none;
+    }
+  }
+</style>

@@ -12,6 +12,7 @@ import { home as story, anywhere } from '../data/content';
 import EventCard from '../components/EventCard.astro';
 import { getEvents, splitEvents } from '../lib/events';
 import { site } from '../data/site';
+import { eventsPage } from '../data/content';
 import { isr } from '../data/content';
 import { url } from '../lib/url';
 import { withAge } from '../lib/age';
@@ -25,7 +26,9 @@ const { upcoming } = splitEvents(events);
 const ledeParts = (story.heroLede ?? '').split('#1 cause of death');
 // The Studio drops empty boxes when it saves, so every one of these may be missing.
 const h: Partial<typeof story> = story;
-const homeEvents = [...upcoming, ...events.filter((e) => e.data.featured && !upcoming.includes(e))].slice(0, 1);
+const homeEvents = [...upcoming, ...events.filter((e) => e.data.featured && !upcoming.includes(e))].slice(0, 3);
+// With fewer than three events, the invite to bring us to a school or church fills the row.
+const showInvite = homeEvents.length < 3 && !!eventsPage.inviteTitle?.trim();
 ---
 
 <BaseLayout
@@ -69,7 +72,7 @@ const homeEvents = [...upcoming, ...events.filter((e) => e.data.featured && !upc
         <p class="hero__by">From Adam’s brother and sisters · {site.location}</p>
         <div class="btn-row">
           <a class="btn" href="#tonight">Five things to do tonight</a>
-          <a class="btn btn--ghost" href={url('/adams-story')}>Read Adam’s story</a>
+          <a class="go-link" href={url('/adams-story')}>Read Adam’s story</a>
         </div>
         <p class="hero__chip">
           <strong>#1 cause of death</strong> for kids ages 1 to 4 ·{' '}
@@ -115,7 +118,7 @@ const homeEvents = [...upcoming, ...events.filter((e) => e.data.featured && !upc
         }
         <div class="btn-row">
           <a class="btn btn--ocean" href={url('/adams-story')}>Read Adam’s story</a>
-          <a class="btn btn--ghost" href={url('/about')}>Meet our family</a>
+          <a class="go-link" href={url('/about')}>Meet our family</a>
         </div>
       </div>
     </div>
@@ -132,29 +135,31 @@ const homeEvents = [...upcoming, ...events.filter((e) => e.data.featured && !upc
       <h2>{story.tonightTitle}</h2>
       {story.tonightIntro && <p class="lede layers-lede">{story.tonightIntro}</p>}
       <WhereTonight generic="tonight-all" />
-      <ol class="tonight" id="tonight-all">
-        {
-          (story.tonight ?? []).map((t, i) => (
-            <li class="card reveal">
-              <span class="tonight__num" aria-hidden="true">{i + 1}</span>
-              <p>{t}</p>
-            </li>
-          ))
-        }
-      </ol>
+      <div class="tonight__layout">
+        <ol class="tonight" id="tonight-all">
+          {
+            (story.tonight ?? []).map((t, i) => (
+              <li class="card reveal">
+                <span class="tonight__num" aria-hidden="true">{i + 1}</span>
+                <p>{t}</p>
+              </li>
+            ))
+          }
+        </ol>
+        <div class="missing-callout reveal" role="note">
+          <h3>If a child is missing, check the water first.</h3>
+          <p>
+            Pools, hot tubs, ponds, bathtubs, even buckets. Every second counts. Call 911 and start CPR if you’re trained.
+          </p>
+          <a href={url('/water-safety#emergency')}>What to do in an emergency →</a>
+        </div>
+      </div>
       <div class="btn-row">
         <a class="btn btn--ocean" href={url('/water-safety')}>See the {countWord(layers.length).toLowerCase()} layers</a>
-        <a class="btn btn--ghost" href={url('/checklist')}>Print the home checklist</a>
+        <a class="go-link" href={url('/checklist')}>Print the home checklist</a>
       </div>
       <div class="tonight__send">
-        <SharePage compact label="Who watches your kids this week? Send them tonight’s checks." text="Five things you can do tonight to keep kids safe around water, from a family that knows." />
-      </div>
-      <div class="missing-callout reveal" role="note">
-        <h3>If a child is missing, check the water first.</h3>
-        <p>
-          Pools, hot tubs, ponds, bathtubs, even buckets. Every second counts. Call 911 and start CPR if you’re trained.
-        </p>
-        <a href={url('/water-safety#emergency')}>What to do in an emergency →</a>
+        <SharePage compact quiet label="Who watches your kids this week? Send them tonight’s checks." text="Five things you can do tonight to keep kids safe around water, from a family that knows." />
       </div>
     </div>
   </section>
@@ -189,7 +194,7 @@ const homeEvents = [...upcoming, ...events.filter((e) => e.data.featured && !upc
       </div>
       <div class="btn-row">
         <a class="btn" href={url('/water-safety#builder')}>Try it: turn the layers on</a>
-        <a class="btn btn--ghost" href={url('/water-safety#anywhere')}>Where and when it happens</a>
+        <a class="go-link" href={url('/water-safety#anywhere')}>Where and when it happens</a>
       </div>
     </div>
   </section>
@@ -240,16 +245,16 @@ const homeEvents = [...upcoming, ...events.filter((e) => e.data.featured && !upc
           Many drowning prevention groups were started in memory of a child who died. Ours was started for one who
           lived. If your child came home from a drowning, there’s a page here for you, and a family behind it.
         </p>
-        <div class="btn-row">
-          <a class="btn btn--ocean" href={url('/survivors-and-families')}>Support for families</a>
-        </div>
+        <p class="village__go">
+          <a class="go-link" href={url('/survivors-and-families')}>Support for families</a>
+        </p>
       </div>
       <div class="pledge-card reveal">
         <h2>Be the Water Watcher.</h2>
         <p>Promise to be the one adult whose only job is the water, and print your card.</p>
         <div class="btn-row">
           <a class="btn" href={url('/water-watcher')}>Take the pledge</a>
-          <a class="btn btn--ghost" href={url('/quiz')}>Take the quiz</a>
+          <a class="go-link" href={url('/quiz')}>Take the quiz</a>
         </div>
       </div>
     </div>
@@ -263,8 +268,17 @@ const homeEvents = [...upcoming, ...events.filter((e) => e.data.featured && !upc
           <span class="eyebrow">Events & fundraisers</span>
           <h2>Next up.</h2>
           {h.eventsLede && <p class="lede">{h.eventsLede}</p>}
-          <div class="home-events" style="margin-top: 32px">
-            {homeEvents.map((e) => <EventCard event={e} />)}
+          <div class="home-events">
+            {homeEvents.map((e) => <EventCard event={e} quiet />)}
+            {showInvite && (
+              <div class="home-invite card">
+                <h3>{eventsPage.inviteTitle}</h3>
+                {eventsPage.inviteText && <p>{eventsPage.inviteText}</p>}
+                <p class="home-invite__go">
+                  <a class="go-link" href={url('/get-involved#request-a-talk')}>Request a talk</a>
+                </p>
+              </div>
+            )}
           </div>
           <div class="btn-row">
             <a class="btn btn--ocean" href={url('/events')}>All our events</a>
@@ -489,10 +503,30 @@ const homeEvents = [...upcoming, ...events.filter((e) => e.data.featured && !upc
   .hero .btn-row {
     margin-top: 4px;
   }
+  .hero .go-link {
+    color: #fff;
+  }
+  .hero .go-link:hover {
+    color: var(--sun);
+  }
 
   .tonight__send {
     max-width: 640px;
     margin-top: 28px;
+  }
+  /* From 1000px the "check the water first" note sits beside the list instead of under it. */
+  @media (min-width: 1000px) {
+    .tonight__layout {
+      display: grid;
+      grid-template-columns: minmax(0, 720px) minmax(280px, 1fr);
+      gap: 32px;
+      align-items: start;
+    }
+    .tonight__layout .missing-callout {
+      position: sticky;
+      top: 100px;
+      margin-top: 0;
+    }
   }
 
   /* ---------- Tonight ---------- */
@@ -503,7 +537,7 @@ const homeEvents = [...upcoming, ...events.filter((e) => e.data.featured && !upc
   .tonight {
     list-style: none;
     padding: 0;
-    margin: 0 0 8px;
+    margin: 0;
     display: grid;
     gap: 12px;
     max-width: 720px;
@@ -658,8 +692,25 @@ const homeEvents = [...upcoming, ...events.filter((e) => e.data.featured && !upc
     margin: 28px 0 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 10px;
+  }
+  /* Narrower screens: two or three across, and a last layer left on its own takes the whole row. */
+  @media (min-width: 600px) and (max-width: 899px) {
+    .layer-chips {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .layer-chips li:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (min-width: 900px) and (max-width: 1199px) {
+    .layer-chips {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .layer-chips li:last-child:nth-child(3n + 1) {
+      grid-column: 1 / -1;
+    }
   }
   .layer-chip {
     display: flex;
@@ -790,8 +841,45 @@ const homeEvents = [...upcoming, ...events.filter((e) => e.data.featured && !upc
     --btn-fg: var(--abyss);
   }
 
+  /* Up to three cards in a row: the next events, then the invite if there's room. Stacked on phones. */
   .home-events {
-    max-width: 460px;
+    display: grid;
+    gap: 20px;
+    margin-top: 32px;
+  }
+  @media (min-width: 700px) {
+    .home-events {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 700px) and (max-width: 999px) {
+    .home-events > :global(:last-child:nth-child(odd)) {
+      grid-column: 1 / -1;
+    }
+    .home-events > :global(:last-child:nth-child(odd) .event__photo) {
+      max-height: 320px;
+    }
+  }
+  @media (min-width: 1000px) {
+    .home-events {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .home-invite {
+    display: flex;
+    flex-direction: column;
+    background: var(--foam);
+    border-top: 4px solid var(--sun);
+  }
+  .home-invite h3 {
+    font-size: 1.45rem;
+  }
+  .home-invite__go {
+    margin: auto 0 0;
+  }
+  .village__go {
+    margin: 1.25rem 0 0;
+    font-size: 1.1rem;
   }
 
 </style>

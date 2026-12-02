@@ -9,6 +9,7 @@ import { url } from '../lib/url';
 import { organization, website, page } from '../lib/seo';
 import Analytics from '../components/Analytics.astro';
 import SearchDialog from '../components/SearchDialog.astro';
+import BackToTop from '../components/BackToTop.astro';
 import fs from 'node:fs';
 
 // scripts/generate-icons.mjs only makes favicon.svg when the logo source is an SVG.
@@ -111,6 +112,7 @@ const ld = {
     </script>
   </head>
   <body>
+    <span id="top" tabindex="-1"></span>
     <a class="skip-link" href="#main">Skip to content</a>
     {
       !site.launchReady && (
@@ -125,6 +127,7 @@ const ld = {
     </main>
     <Footer />
     <SearchDialog />
+    <BackToTop />
 
     <div class="water-level" aria-hidden="true"><span></span></div>
 

@@ -11,8 +11,10 @@ interface Props {
   text: string;
   /** Smaller, on a dark or colored background. */
   compact?: boolean;
+  /** Both buttons outlined, for a section that already has its own filled button. */
+  quiet?: boolean;
 }
-const { label = 'Share this page', text, compact = false } = Astro.props;
+const { label = 'Share this page', text, compact = false, quiet = false } = Astro.props;
 const pageUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://becauseofadam.org').href;
 const facebook = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(pageUrl)}`;
 ---
@@ -20,7 +22,7 @@ const facebook = `https://www.facebook.com/sharer/sharer.php?u=${encodeURICompon
 <div class:list={['share', { 'share--compact': compact }]} data-share-box>
   <p class="share__label">{label}</p>
   <div class="btn-row">
-    <button type="button" class="btn btn--ocean" data-share-native data-text={text} data-url={pageUrl}>
+    <button type="button" class:list={['btn', quiet ? 'btn--ghost' : 'btn--ocean']} data-share-native data-text={text} data-url={pageUrl}>
       <span data-share-mobile>Share</span><span data-share-desktop hidden>Copy the link</span>
     </button>
     <a class="btn btn--ghost" href={facebook} rel="noopener" target="_blank">
