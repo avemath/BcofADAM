@@ -7,6 +7,7 @@ import WhereTonight from '../components/WhereTonight.astro';
 import ExpectReality from '../components/ExpectReality.astro';
 import SeasonStrip from '../components/SeasonStrip.astro';
 import SharePage from '../components/SharePage.astro';
+import TimeOnPage from '../components/TimeOnPage.astro';
 import { layers } from '../data/layers';
 import { home as story, anywhere } from '../data/content';
 import EventCard from '../components/EventCard.astro';
@@ -102,20 +103,6 @@ const showInvite = homeEvents.length < 3 && !!eventsPage.inviteTitle?.trim();
         <h2 id="meet-title">{story.meetTitle}</h2>
         <p class="lede">{withAge(story.teaser)}</p>
         {story.teaserMore && <p>{withAge(story.teaserMore)}</p>}
-        {
-          (h.timeCompare || h.familyQuote || h.hopeTurn) && (
-            <div class="meet__moment">
-              {h.timeCompare && <p class="meet__time">{h.timeCompare}</p>}
-              {h.familyQuote && (
-                <figure class="meet__quote">
-                  <blockquote>“{h.familyQuote}”</blockquote>
-                  {h.familyQuoteBy && <figcaption>{h.familyQuoteBy}</figcaption>}
-                </figure>
-              )}
-              {h.hopeTurn && <p class="meet__hope">{h.hopeTurn}</p>}
-            </div>
-          )
-        }
         <div class="btn-row">
           <a class="btn btn--ocean" href={url('/adams-story')}>Read Adam’s story</a>
           <a class="go-link" href={url('/about')}>Meet our family</a>
@@ -260,7 +247,22 @@ const showInvite = homeEvents.length < 3 && !!eventsPage.inviteTitle?.trim();
     </div>
   </section>
 
-  <!-- 9. NEXT UP -->
+  <!-- 9. THE CLOCK: how long you've been reading, next to how long Adam was out of sight -->
+  {
+    (h.timeCompare || h.familyQuote || h.hopeTurn) && (
+      <>
+        <Wave color="var(--deep)" bg="var(--foam)" />
+        <section class="section section--deep clock-band">
+          <div class="wrap narrow reveal">
+            <TimeOnPage />
+          </div>
+        </section>
+        <Wave color="var(--sand)" bg="var(--deep)" />
+      </>
+    )
+  }
+
+  <!-- 10. NEXT UP -->
   {
     homeEvents.length > 0 && (
       <section class="section next-up">
@@ -648,41 +650,6 @@ const showInvite = homeEvents.length < 3 && !!eventsPage.inviteTitle?.trim();
   .meet {
     padding-block: clamp(40px, 6vw, 80px);
   }
-  .meet__moment {
-    margin: 1.5rem 0 0.5rem;
-    padding: 20px 22px;
-    border-left: 4px solid var(--sun);
-    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-    background: #fff;
-  }
-  .meet__time {
-    margin: 0 0 0.6em;
-    font-weight: 700;
-    font-size: 1.1rem;
-  }
-  .meet__quote {
-    margin: 0;
-  }
-  .meet__quote blockquote {
-    margin: 0;
-    font-family: var(--font-display);
-    font-style: italic;
-    font-size: clamp(1.35rem, 1.2vw + 1rem, 1.8rem);
-    line-height: 1.25;
-    color: var(--ocean);
-  }
-  .meet__quote figcaption {
-    margin-top: 4px;
-    font-size: 0.9rem;
-    color: var(--ink-soft);
-  }
-  .meet__hope {
-    margin: 0.9em 0 0;
-    padding-top: 0.8em;
-    border-top: 1px solid var(--line);
-    font-weight: 600;
-  }
-
   /* ---------- Layers, anywhere and anytime ---------- */
   .layers-band__head {
     max-width: 760px;
@@ -800,6 +767,11 @@ const showInvite = homeEvents.length < 3 && !!eventsPage.inviteTitle?.trim();
   }
   .layers-band + .isr-band {
     padding-top: 0;
+  }
+
+  /* ---------- The clock ---------- */
+  .clock-band {
+    padding-block: clamp(36px, 7vw, 96px);
   }
 
   /* ---------- Survivors + pledge ---------- */

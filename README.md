@@ -31,7 +31,7 @@ These live in our **private** repo, [avemath/BcofADAM-private](https://github.co
 
 ## What's on the site
 
-- **Home**: "Drowning is silent. We won't be." with Adam's photo, the key numbers, Meet Adam (with "It takes a second"), what people picture versus what happened, five things to do tonight, the seven layers of protection (anywhere, anytime), Dad's ISR lessons, survivors and the Water Watcher pledge, and our next event
+- **Home**: "Drowning is silent. We won't be." with Adam's photo, the key numbers, Meet Adam, what people picture versus what happened, five things to do tonight, the seven layers of protection (anywhere, anytime), Dad's ISR lessons, survivors and the Water Watcher pledge, a clock counting how long you've been reading next to "Adam was out of sight for about three minutes" (with "It takes a second"), and our next events
 - **Adam's Story**, told by me
 - **News**: updates, posts from our mom worth keeping, and our live Facebook feed (it can be turned off in the Studio)
 - **Water Safety**: the seven layers of protection, plus teens, life jackets, the above-ground pool recall and CPR

@@ -1,7 +1,9 @@
 ---
 /**
  * Counts how long the visitor has been on the page and sets it beside a
- * moment from Adam's story. The words come from src/data/home.json (editable in the Studio).
+ * moment from Adam's story. Used in its own dark band near the bottom of the home page, so most
+ * people reach it after a few minutes. The words come from src/data/home.json (editable in the
+ * Studio); any line left empty is skipped.
  */
 import { home as story } from '../data/content';
 ---
@@ -10,10 +12,10 @@ import { home as story } from '../data/content';
   <p class="visually-hidden">A timer here counts how long you’ve been reading this page.</p>
   <p class="clock__label" aria-hidden="true">You’ve been on this page for</p>
   <p class="clock__time" aria-hidden="true"><span data-clock-time>0:00</span></p>
-  <p class="clock__compare">{story.timeCompare}</p>
-  <p class="clock__quote">“{story.familyQuote}”</p>
-  <p class="clock__cite">{story.familyQuoteBy}</p>
-  <p class="clock__hope">{story.hopeTurn}</p>
+  {story.timeCompare && <p class="clock__compare">{story.timeCompare}</p>}
+  {story.familyQuote && <p class="clock__quote">“{story.familyQuote}”</p>}
+  {story.familyQuote && story.familyQuoteBy && <p class="clock__cite">{story.familyQuoteBy}</p>}
+  {story.hopeTurn && <p class="clock__hope">{story.hopeTurn}</p>}
 </div>
 
 <script>
@@ -90,5 +92,18 @@ import { home as story } from '../data/content';
     margin: 2em auto 0;
     padding-top: 1.5em;
     border-top: 1px solid rgb(255 255 255 / 0.18);
+  }
+  /* Phones: tighter spacing, so the whole moment fits on about one screen. */
+  @media (max-width: 640px) {
+    .clock__time {
+      margin: 0.05em 0 0.15em;
+    }
+    .clock__quote {
+      margin-top: 0.8em;
+    }
+    .clock__hope {
+      margin-top: 1.2em;
+      padding-top: 1em;
+    }
   }
 </style>
