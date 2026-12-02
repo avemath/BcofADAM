@@ -16,7 +16,7 @@ Follow Adam's journey on Facebook: [Adam's Village of Hope](https://www.facebook
 
 ## Our planning docs
 
-These live in our **private** repo, [avemath/BcofADAM-private](https://github.com/avemath/BcofADAM-private), with our family photo archive, because they include money, IRS and family details. The links only work for people Avery has invited. (Until the move in [PRIVATE_DOCS_MIGRATION.md](PRIVATE_DOCS_MIGRATION.md) is done, the same files are still in `docs/` here.)
+These live in our **private** repo, [avemath/BcofADAM-private](https://github.com/avemath/BcofADAM-private), with our family photo archive, because they include money, IRS and family details. The links only work for people Avery has invited.
 
 | Doc | What's in it |
 |---|---|
@@ -41,7 +41,7 @@ These live in our **private** repo, [avemath/BcofADAM-private](https://github.co
 
 The **Donate** buttons stay hidden until a donation link is added in the Studio. The yellow **Preview** banner stays up (and Google stays away) until we flip the launch switch. Once the switch is on, the build refuses to publish if anything marked `{{TODO: ...}}`, a photo without a description, or a missing email or location is left (see [launch-guard.mjs](integrations/launch-guard.mjs)).
 
-Hosting, DNS, security headers and email setup: [HOSTING_NOTES.md](HOSTING_NOTES.md). Moving the private planning docs and photo archive out of this public repo: [PRIVATE_DOCS_MIGRATION.md](PRIVATE_DOCS_MIGRATION.md).
+Hosting, DNS, security headers and email setup: [HOSTING_NOTES.md](HOSTING_NOTES.md). How the private docs and photo archive were moved out of this public repo, and what's left to do: [PRIVATE_DOCS_MIGRATION.md](PRIVATE_DOCS_MIGRATION.md).
 
 ## How it's published
 
