@@ -1,5 +1,7 @@
 ---
 import Wave from './Wave.astro';
+import heroes from '../data/page-heroes.json';
+import { url } from '../lib/url';
 
 interface Props {
   eyebrow?: string;
@@ -7,17 +9,36 @@ interface Props {
   lede?: string;
   /** Background color of the section that follows (for the wave). */
   next?: string;
+  /** Optional picture beside the title. Leave out to use the one set in the Studio (Pages → Pictures beside each page's title). */
+  heroImage?: string;
+  heroImageAlt?: string;
 }
 const { eyebrow, title, lede, next = 'var(--sand)' } = Astro.props;
+
+// The Studio keeps one picture per page, under the page's address ("about" for /about).
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const key = Astro.url.pathname.slice(base.length).replace(/^\/|\/$/g, '');
+const fromStudio = (heroes as Record<string, { heroImage?: string; heroImageAlt?: string } | undefined>)[key];
+const heroImage = (Astro.props.heroImage ?? fromStudio?.heroImage ?? '').trim();
+const heroImageAlt = (Astro.props.heroImageAlt ?? fromStudio?.heroImageAlt ?? '').trim();
 ---
 
-<section class="page-hero">
+<section class:list={['page-hero', { 'page-hero--image': !!heroImage }]}>
   <div class="page-hero__light" aria-hidden="true"></div>
   <div class="wrap page-hero__inner">
-    {eyebrow && <span class="eyebrow">{eyebrow}</span>}
-    <h1>{title}</h1>
-    {lede && <p class="lede">{lede}</p>}
-    <slot />
+    <div class="page-hero__text">
+      {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+      <h1>{title}</h1>
+      {lede && <p class="lede">{lede}</p>}
+      <slot />
+    </div>
+    {
+      heroImage && (
+        <div class="page-hero__image">
+          <img src={url(heroImage)} alt={heroImageAlt} sizes="(min-width: 900px) 460px, 100vw" loading="eager" />
+        </div>
+      )
+    }
   </div>
   <Wave color={next} />
 </section>
@@ -51,6 +72,13 @@ const { eyebrow, title, lede, next = 'var(--sand)' } = Astro.props;
     padding-top: clamp(56px, 9vw, 120px);
     padding-bottom: clamp(24px, 4vw, 48px);
   }
+  /* Phones: about a third less space above and below the words. */
+  @media (max-width: 640px) {
+    .page-hero__inner {
+      padding-top: 38px;
+      padding-bottom: 16px;
+    }
+  }
   .page-hero h1 {
     max-width: 18ch;
   }
@@ -59,5 +87,33 @@ const { eyebrow, title, lede, next = 'var(--sand)' } = Astro.props;
   }
   .page-hero .lede {
     color: var(--on-dark);
+  }
+
+  /* With a picture: under the words on phones, beside them from 900px. */
+  .page-hero__image {
+    margin-top: 24px;
+  }
+  .page-hero__image img {
+    display: block;
+    width: 100%;
+    max-height: 320px;
+    object-fit: cover;
+    border-radius: var(--radius);
+    box-shadow: 0 30px 60px -30px rgb(4 29 43 / 0.7);
+  }
+  @media (min-width: 900px) {
+    .page-hero--image .page-hero__inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 48px;
+      align-items: center;
+    }
+    .page-hero__image {
+      margin-top: 0;
+    }
+    .page-hero__image img {
+      max-height: 420px;
+      aspect-ratio: 4 / 5;
+    }
   }
 </style>

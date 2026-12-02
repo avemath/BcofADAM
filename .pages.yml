@@ -937,6 +937,240 @@ content:
         path: src/content/pages/press.md
         format: yaml-frontmatter
         fields: *pageFields
+      - name: page-heroes
+        label: "Pictures beside each page's title (optional)"
+        type: file
+        path: src/data/page-heroes.json
+        format: json
+        fields:
+          - name: about
+            label: "About Us"
+            type: object
+            fields:
+              - name: heroImage
+                label: Picture (optional)
+                type: image
+                description: Shows beside the page's title on computers, and under the intro on phones. Leave empty for no picture.
+              - name: heroImageAlt
+                label: Describe the picture
+                type: string
+                description: "One sentence for people who can't see it, saying who or what is in the picture."
+          - name: adams-story
+            label: "Adam's Story"
+            type: object
+            fields:
+              - name: heroImage
+                label: Picture (optional)
+                type: image
+                description: Shows beside the page's title on computers, and under the intro on phones. Leave empty for no picture.
+              - name: heroImageAlt
+                label: Describe the picture
+                type: string
+                description: "One sentence for people who can't see it, saying who or what is in the picture."
+          - name: water-safety
+            label: "Water Safety"
+            type: object
+            fields:
+              - name: heroImage
+                label: Picture (optional)
+                type: image
+                description: Shows beside the page's title on computers, and under the intro on phones. Leave empty for no picture.
+              - name: heroImageAlt
+                label: Describe the picture
+                type: string
+                description: "One sentence for people who can't see it, saying who or what is in the picture."
+          - name: the-facts
+            label: "The Facts"
+            type: object
+            fields:
+              - name: heroImage
+                label: Picture (optional)
+                type: image
+                description: Shows beside the page's title on computers, and under the intro on phones. Leave empty for no picture.
+              - name: heroImageAlt
+                label: Describe the picture
+                type: string
+                description: "One sentence for people who can't see it, saying who or what is in the picture."
+          - name: pennsylvania
+            label: "Pennsylvania"
+            type: object
+            fields:
+              - name: heroImage
+                label: Picture (optional)
+                type: image
+                description: Shows beside the page's title on computers, and under the intro on phones. Leave empty for no picture.
+              - name: heroImageAlt
+                label: Describe the picture
+                type: string
+                description: "One sentence for people who can't see it, saying who or what is in the picture."
+          - name: swim-lessons
+            label: "ISR Swim Lessons"
+            type: object
+            fields:
+              - name: heroImage
+                label: Picture (optional)
+                type: image
+                description: Shows beside the page's title on computers, and under the intro on phones. Leave empty for no picture.
+              - name: heroImageAlt
+                label: Describe the picture
+                type: string
+                description: "One sentence for people who can't see it, saying who or what is in the picture."
+          - name: survivors-and-families
+            label: "Survivors & Families"
+            type: object
+            fields:
+              - name: heroImage
+                label: Picture (optional)
+                type: image
+                description: Shows beside the page's title on computers, and under the intro on phones. Leave empty for no picture.
+              - name: heroImageAlt
+                label: Describe the picture
+                type: string
+                description: "One sentence for people who can't see it, saying who or what is in the picture."
+          - name: water-watcher
+            label: "Water Watcher pledge"
+            type: object
+            fields:
+              - name: heroImage
+                label: Picture (optional)
+                type: image
+                description: Shows beside the page's title on computers, and under the intro on phones. Leave empty for no picture.
+              - name: heroImageAlt
+                label: Describe the picture
+                type: string
+                description: "One sentence for people who can't see it, saying who or what is in the picture."
+          - name: quiz
+            label: "Water safety quiz"
+            type: object
+            fields:
+              - name: heroImage
+                label: Picture (optional)
+                type: image
+                description: Shows beside the page's title on computers, and under the intro on phones. Leave empty for no picture.
+              - name: heroImageAlt
+                label: Describe the picture
+                type: string
+                description: "One sentence for people who can't see it, saying who or what is in the picture."
+          - name: events
+            label: "Events & fundraisers"
+            type: object
+            fields:
+              - name: heroImage
+                label: Picture (optional)
+                type: image
+                description: Shows beside the page's title on computers, and under the intro on phones. Leave empty for no picture.
+              - name: heroImageAlt
+                label: Describe the picture
+                type: string
+                description: "One sentence for people who can't see it, saying who or what is in the picture."
+          - name: get-involved
+            label: "Get Involved"
+            type: object
+            fields:
+              - name: heroImage
+                label: Picture (optional)
+                type: image
+                description: Shows beside the page's title on computers, and under the intro on phones. Leave empty for no picture.
+              - name: heroImageAlt
+                label: Describe the picture
+                type: string
+                description: "One sentence for people who can't see it, saying who or what is in the picture."
+          - name: donate
+            label: "Donate"
+            type: object
+            fields:
+              - name: heroImage
+                label: Picture (optional)
+                type: image
+                description: Shows beside the page's title on computers, and under the intro on phones. Leave empty for no picture.
+              - name: heroImageAlt
+                label: Describe the picture
+                type: string
+                description: "One sentence for people who can't see it, saying who or what is in the picture."
+          - name: resources
+            label: "Resources"
+            type: object
+            fields:
+              - name: heroImage
+                label: Picture (optional)
+                type: image
+                description: Shows beside the page's title on computers, and under the intro on phones. Leave empty for no picture.
+              - name: heroImageAlt
+                label: Describe the picture
+                type: string
+                description: "One sentence for people who can't see it, saying who or what is in the picture."
+          - name: news
+            label: "News & updates"
+            type: object
+            fields:
+              - name: heroImage
+                label: Picture (optional)
+                type: image
+                description: Shows beside the page's title on computers, and under the intro on phones. Leave empty for no picture.
+              - name: heroImageAlt
+                label: Describe the picture
+                type: string
+                description: "One sentence for people who can't see it, saying who or what is in the picture."
+          - name: press
+            label: "Press"
+            type: object
+            fields:
+              - name: heroImage
+                label: Picture (optional)
+                type: image
+                description: Shows beside the page's title on computers, and under the intro on phones. Leave empty for no picture.
+              - name: heroImageAlt
+                label: Describe the picture
+                type: string
+                description: "One sentence for people who can't see it, saying who or what is in the picture."
+          - name: contact
+            label: "Contact"
+            type: object
+            fields:
+              - name: heroImage
+                label: Picture (optional)
+                type: image
+                description: Shows beside the page's title on computers, and under the intro on phones. Leave empty for no picture.
+              - name: heroImageAlt
+                label: Describe the picture
+                type: string
+                description: "One sentence for people who can't see it, saying who or what is in the picture."
+          - name: accessibility
+            label: "Accessibility"
+            type: object
+            fields:
+              - name: heroImage
+                label: Picture (optional)
+                type: image
+                description: Shows beside the page's title on computers, and under the intro on phones. Leave empty for no picture.
+              - name: heroImageAlt
+                label: Describe the picture
+                type: string
+                description: "One sentence for people who can't see it, saying who or what is in the picture."
+          - name: privacy
+            label: "Privacy"
+            type: object
+            fields:
+              - name: heroImage
+                label: Picture (optional)
+                type: image
+                description: Shows beside the page's title on computers, and under the intro on phones. Leave empty for no picture.
+              - name: heroImageAlt
+                label: Describe the picture
+                type: string
+                description: "One sentence for people who can't see it, saying who or what is in the picture."
+          - name: terms
+            label: "Terms"
+            type: object
+            fields:
+              - name: heroImage
+                label: Picture (optional)
+                type: image
+                description: Shows beside the page's title on computers, and under the intro on phones. Leave empty for no picture.
+              - name: heroImageAlt
+                label: Describe the picture
+                type: string
+                description: "One sentence for people who can't see it, saying who or what is in the picture."
 
   # ───────────────────────────── Events ─────────────────────────────
   - name: events
