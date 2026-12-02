@@ -1,7 +1,7 @@
 {
   "heroLede": "Our little brother Adam drowned in our backyard pool at 14 months old, with a house full of family. He survived. We’re his brother and sisters, and this is everything we wish we’d known.",
-  "heroPhoto": "",
-  "heroPhotoAlt": "",
+  "heroPhoto": "/images/uploads/aj_smile.jpg",
+  "heroPhotoAlt": "Adam in glasses looking up with a small smile, in a sweatshirt that says Mom’s amazing dude",
   "heroCaption": "Adam, {{Adam’s age}}.",
   "expect": [
     "A splash and a scream.",
@@ -37,5 +37,8 @@
     "Empty buckets, coolers and kiddie pools, and flip them over.",
     "Look up an infant and child CPR class near you.",
     "Decide who will be the Water Watcher the next time kids are near water."
-  ]
+  ],
+  "layersTitle": "No single layer is enough.",
+  "layersLede": "Our door alarms went quiet when a door was pulled almost shut but never latched. Gates get propped open. Adults look away. Each layer you add catches what the last one misses.",
+  "eventsLede": "Our awareness days come around every year, and you can join in from anywhere. Want us at your school, daycare, church or event? Just ask."
 }

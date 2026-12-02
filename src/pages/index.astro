@@ -2,8 +2,6 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Wave from '../components/Wave.astro';
 import PhotoFrame from '../components/PhotoFrame.astro';
-import TimeOnPage from '../components/TimeOnPage.astro';
-import CtaBand from '../components/CtaBand.astro';
 import HomeNumbers from '../components/HomeNumbers.astro';
 import WhereTonight from '../components/WhereTonight.astro';
 import ExpectReality from '../components/ExpectReality.astro';
@@ -25,7 +23,8 @@ const { upcoming } = splitEvents(events);
 // Home shows upcoming events first, then anything marked "Show on the home page".
 // Highlight the key phrase in the hero intro if it's there.
 const ledeParts = (story.heroLede ?? '').split('#1 cause of death');
-// The second survivors number (hospital stays) sits next to the survivors section.
+// The Studio drops empty boxes when it saves, so every one of these may be missing.
+const h: Partial<typeof story> = story;
 const homeEvents = [...upcoming, ...events.filter((e) => e.data.featured && !upcoming.includes(e))].slice(0, 1);
 ---
 
@@ -34,7 +33,7 @@ const homeEvents = [...upcoming, ...events.filter((e) => e.data.featured && !upc
   shareTitle={`${site.name}: ${site.tagline}`}
   description="Drowning is the #1 cause of death for kids ages 1 to 4. Adam survived. Learn the layers of protection that keep children safe around water."
 >
-  <!-- HERO -->
+  <!-- 1. HERO -->
   <section class="hero">
     <div class="hero__caustics" aria-hidden="true"></div>
     <div class="hero__bubbles" aria-hidden="true">
@@ -85,12 +84,48 @@ const homeEvents = [...upcoming, ...events.filter((e) => e.data.featured && !upc
 
   <SeasonStrip />
 
-  <!-- THE NUMBERS -->
+  <!-- 2. THE NUMBERS -->
   <HomeNumbers />
 
+  <!-- 3. MEET ADAM, with the three minutes, Mom's words and the hopeful turn -->
+  <Wave color="var(--foam)" bg="var(--sand)" />
+  <section class="section section--foam meet" aria-labelledby="meet-title">
+    <div class="wrap split">
+      <div class="reveal">
+        <PhotoFrame src={story.photo} alt={story.photoAlt} hint="Add a photo of Adam" />
+      </div>
+      <div class="reveal">
+        <span class="eyebrow">Adam’s story</span>
+        <h2 id="meet-title">{story.meetTitle}</h2>
+        <p class="lede">{withAge(story.teaser)}</p>
+        {story.teaserMore && <p>{withAge(story.teaserMore)}</p>}
+        {
+          (h.timeCompare || h.familyQuote || h.hopeTurn) && (
+            <div class="meet__moment">
+              {h.timeCompare && <p class="meet__time">{h.timeCompare}</p>}
+              {h.familyQuote && (
+                <figure class="meet__quote">
+                  <blockquote>“{h.familyQuote}”</blockquote>
+                  {h.familyQuoteBy && <figcaption>{h.familyQuoteBy}</figcaption>}
+                </figure>
+              )}
+              {h.hopeTurn && <p class="meet__hope">{h.hopeTurn}</p>}
+            </div>
+          )
+        }
+        <div class="btn-row">
+          <a class="btn btn--ocean" href={url('/adams-story')}>Read Adam’s story</a>
+          <a class="btn btn--ghost" href={url('/about')}>Meet our family</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <Wave color="var(--sand)" bg="var(--foam)" />
+
+  <!-- 4. WHAT PEOPLE PICTURE / WHAT HAPPENED -->
   <ExpectReality />
 
-  <!-- TONIGHT -->
+  <!-- 5. TONIGHT -->
   <section id="tonight" class="section" style="padding-top: clamp(32px, 5vw, 64px)">
     <div class="wrap">
       <span class="eyebrow">Start tonight</span>
@@ -124,68 +159,42 @@ const homeEvents = [...upcoming, ...events.filter((e) => e.data.featured && !upc
     </div>
   </section>
 
-  <!-- ANYWHERE, ANYTIME -->
+  <!-- 6. LAYERS OF PROTECTION, ANYWHERE AND ANYTIME -->
   <Wave color="var(--deep)" bg="var(--sand)" />
-  <section class="section section--deep home-teaser" aria-labelledby="anywhere-title">
-    <div class="wrap narrow reveal">
-      <span class="eyebrow">{anywhere.eyebrow}</span>
-      <h2 id="anywhere-title">{anywhere.title}</h2>
-      <p class="lede">{anywhere.lede}</p>
-      <div class="btn-row">
-        <a class="btn" href={url('/water-safety#anywhere')}>Where and when it happens</a>
-      </div>
-    </div>
-  </section>
-  <Wave color="var(--foam)" bg="var(--deep)" />
-
-  <!-- ADAM -->
-  <section class="section section--foam">
-    <div class="wrap split">
-      <div class="reveal">
-        <PhotoFrame src={story.photo} alt={story.photoAlt} hint="Add a photo of Adam" />
-      </div>
-      <div class="reveal">
-        <span class="eyebrow">Adam’s story</span>
-        <h2>{story.meetTitle}</h2>
-        <p class="lede">{withAge(story.teaser)}</p>
-        {story.teaserMore && <p>{withAge(story.teaserMore)}</p>}
-        <div class="btn-row">
-          <a class="btn btn--ocean" href={url('/adams-story')}>Read Adam’s story</a>
-          <a class="btn btn--ghost" href={url('/about')}>Meet our family</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CLOCK -->
-  <Wave color="var(--deep)" bg="var(--foam)" />
-  <section class="section section--deep clock-section">
-    <div class="wrap narrow reveal">
-      <TimeOnPage />
-    </div>
-  </section>
-  <Wave color="var(--abyss)" bg="var(--deep)" />
-
-  <!-- LAYERS BUILDER -->
-  <section id="layers" class="section section--abyss">
+  <section id="layers" class="section section--deep layers-band" aria-labelledby="layers-title">
     <div class="wrap">
-      <div class="layers-intro reveal">
+      <div class="layers-band__head reveal">
         <span class="eyebrow">Layers of protection</span>
-        <h2>No single layer is enough.</h2>
-        <p class="lede">
-          Our door alarms went quiet when a door was pulled almost shut but never latched. Gates get propped open.
-          Adults look away. Each layer you add catches what the last one misses. Turn them on and see the difference.
-        </p>
-        <div class="btn-row">
-          <a class="btn" href={url('/water-safety#builder')}>Try it: turn the layers on</a>
-          <a class="btn btn--ghost" href={url('/water-safety')}>See the seven layers</a>
-        </div>
+        <h2 id="layers-title">{h.layersTitle || 'No single layer is enough.'}</h2>
+        {h.layersLede && <p class="lede">{h.layersLede}</p>}
+      </div>
+      <ol class="layer-chips reveal" aria-label={`The ${countWord(layers.length).toLowerCase()} layers of protection`}>
+        {
+          layers.map((l, i) => (
+            <li>
+              <a class="layer-chip" href={url(`/water-safety#${l.id}`)}>
+                <span class="layer-chip__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <span class="layer-chip__text">
+                  <strong>{l.title.split(':')[0]}</strong>
+                  <span>{l.short}</span>
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+      <div class="layers-band__anywhere reveal">
+        <h3>{anywhere.title}</h3>
+        <p>{anywhere.lede}</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn" href={url('/water-safety#builder')}>Try it: turn the layers on</a>
+        <a class="btn btn--ghost" href={url('/water-safety#anywhere')}>Where and when it happens</a>
       </div>
     </div>
   </section>
-  <Wave color="var(--deep)" bg="var(--abyss)" />
 
-  <!-- ISR -->
+  <!-- 7. ISR -->
   <section class="section section--deep isr-band">
     <div class="wrap split">
       <div class="reveal">
@@ -221,13 +230,13 @@ const homeEvents = [...upcoming, ...events.filter((e) => e.data.featured && !upc
   </section>
   <Wave color="var(--foam)" bg="var(--deep)" />
 
-  <!-- SURVIVORS -->
-  <section class="section section--foam" style="padding-top: clamp(32px, 5vw, 64px)">
-    <div class="wrap narrow">
+  <!-- 8. SURVIVORS AND THE WATER WATCHER PLEDGE -->
+  <section class="section section--foam village" aria-label="Survivors and the Water Watcher pledge">
+    <div class="wrap village__grid">
       <div class="reveal">
         <span class="eyebrow">Survivors & families</span>
         <h2>Surviving is only the beginning.</h2>
-        <p class="lede">
+        <p>
           Many drowning prevention groups were started in memory of a child who died. Ours was started for one who
           lived. If your child came home from a drowning, there’s a page here for you, and a family behind it.
         </p>
@@ -235,26 +244,25 @@ const homeEvents = [...upcoming, ...events.filter((e) => e.data.featured && !upc
           <a class="btn btn--ocean" href={url('/survivors-and-families')}>Support for families</a>
         </div>
       </div>
+      <div class="pledge-card reveal">
+        <h2>Be the Water Watcher.</h2>
+        <p>Promise to be the one adult whose only job is the water, and print your card.</p>
+        <div class="btn-row">
+          <a class="btn" href={url('/water-watcher')}>Take the pledge</a>
+          <a class="btn btn--ghost" href={url('/quiz')}>Take the quiz</a>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- PLEDGE -->
-  <CtaBand
-    title="Be the Water Watcher."
-    text="Promise to be the one adult whose only job is the water, and print your card."
-  >
-    <a class="btn" href={url('/water-watcher')}>Take the pledge</a>
-    <a class="btn btn--ghost" href={url('/quiz')}>Take the quiz</a>
-  </CtaBand>
-
-  <!-- EVENTS -->
+  <!-- 9. NEXT UP -->
   {
     homeEvents.length > 0 && (
-      <section class="section">
+      <section class="section next-up">
         <div class="wrap">
           <span class="eyebrow">Events & fundraisers</span>
           <h2>Next up.</h2>
-          <p class="lede">Cornhole in Duncansville, blue shirts every June 5, and a tent with a “Never swim alone” poster. Come meet the village.</p>
+          {h.eventsLede && <p class="lede">{h.eventsLede}</p>}
           <div class="home-events" style="margin-top: 32px">
             {homeEvents.map((e) => <EventCard event={e} />)}
           </div>
@@ -325,8 +333,17 @@ const homeEvents = [...upcoming, ...events.filter((e) => e.data.featured && !upc
   }
   /* On phones, don't make people scroll past empty sky to reach the words. */
   @media (max-width: 640px) {
+    /* On a phone the headline sits right under the sunlit top of the water, so the glow is
+       smaller and softer there and the words keep at least 3:1 contrast. */
     .hero {
       min-height: auto;
+      background:
+        radial-gradient(45% 22% at 95% -4%, rgb(255 214 120 / 0.35) 0%, transparent 70%),
+        radial-gradient(110% 40% at 75% -10%, rgb(63 179 196 / 0.55) 0%, transparent 60%),
+        linear-gradient(180deg, var(--ocean-bright) 0%, var(--ocean) 48%, var(--deep) 100%);
+    }
+    .hero__caustics {
+      opacity: 0.55;
     }
     .hero__inner {
       padding-top: 56px;
@@ -478,25 +495,7 @@ const homeEvents = [...upcoming, ...events.filter((e) => e.data.featured && !upc
     margin-top: 28px;
   }
 
-  /* ---------- Stats ---------- */
-  .stat__num {
-    font-family: var(--font-display);
-    font-size: clamp(3rem, 4vw + 1rem, 4.6rem);
-    font-weight: 600;
-    line-height: 1;
-    color: var(--ocean);
-    margin-bottom: 12px;
-  }
-
-  /* ---------- Clock ---------- */
-  .clock-section {
-    padding-block: clamp(56px, 9vw, 112px);
-  }
-
-  /* ---------- Layers ---------- */
-  .layers-intro {
-    max-width: 760px;
-  }
+  /* ---------- Tonight ---------- */
   .layers-lede {
     max-width: 62ch;
     margin-bottom: 2rem;
@@ -552,8 +551,6 @@ const homeEvents = [...upcoming, ...events.filter((e) => e.data.featured && !upc
     font-weight: 700;
   }
 
-  /* ---------- Survivors ---------- */
-
   /* ---------- ISR ---------- */
   .isr-band {
     padding-bottom: clamp(40px, 6vw, 72px);
@@ -574,7 +571,7 @@ const homeEvents = [...upcoming, ...events.filter((e) => e.data.featured && !upc
   }
   .isr-card {
     background:
-      radial-gradient(50% 60% at 100% 100%, rgb(255 214 120 / 0.18), transparent 70%),
+      radial-gradient(50% 60% at 100% 100%, rgb(255 214 120 / 0.1), transparent 70%),
       linear-gradient(340deg, var(--ocean-bright), var(--ocean));
     border-radius: var(--radius);
     padding: clamp(28px, 4vw, 44px);
@@ -603,21 +600,194 @@ const homeEvents = [...upcoming, ...events.filter((e) => e.data.featured && !upc
     padding-top: 1em;
     border-top: 1px solid rgb(255 255 255 / 0.25);
   }
+  /* Sized to its words, which sit on the darker left side of the card, away from the warm corner glow. */
   .isr-card__by {
+    width: fit-content;
     margin: 6px 0 0;
     font-size: 0.85rem;
     font-weight: 700;
+    color: var(--sun-text);
+  }
+
+
+  /* ---------- Meet Adam ---------- */
+  .meet {
+    padding-block: clamp(40px, 6vw, 80px);
+  }
+  .meet__moment {
+    margin: 1.5rem 0 0.5rem;
+    padding: 20px 22px;
+    border-left: 4px solid var(--sun);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    background: #fff;
+  }
+  .meet__time {
+    margin: 0 0 0.6em;
+    font-weight: 700;
+    font-size: 1.1rem;
+  }
+  .meet__quote {
+    margin: 0;
+  }
+  .meet__quote blockquote {
+    margin: 0;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: clamp(1.35rem, 1.2vw + 1rem, 1.8rem);
+    line-height: 1.25;
+    color: var(--ocean);
+  }
+  .meet__quote figcaption {
+    margin-top: 4px;
+    font-size: 0.9rem;
     color: var(--ink-soft);
   }
-  /* Give the feed the bigger side on wide screens so it can scale up. */
+  .meet__hope {
+    margin: 0.9em 0 0;
+    padding-top: 0.8em;
+    border-top: 1px solid var(--line);
+    font-weight: 600;
+  }
+
+  /* ---------- Layers, anywhere and anytime ---------- */
+  .layers-band__head {
+    max-width: 760px;
+  }
+  .layer-chips {
+    list-style: none;
+    margin: 28px 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 10px;
+  }
+  .layer-chip {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    height: 100%;
+    min-height: 44px;
+    padding: 14px 16px;
+    border-radius: var(--radius-sm);
+    border: 1px solid rgb(255 255 255 / 0.16);
+    background: rgb(255 255 255 / 0.06);
+    text-decoration: none;
+  }
+  .section--deep .layer-chip {
+    color: var(--on-dark);
+  }
+  .layer-chip:hover {
+    border-color: var(--sun);
+    background: rgb(255 255 255 / 0.1);
+  }
+  .layer-chip__num {
+    flex: none;
+    font-weight: 800;
+    color: var(--sun);
+    line-height: 1.5;
+  }
+  .layer-chip__text {
+    display: grid;
+    gap: 2px;
+    line-height: 1.4;
+  }
+  .layer-chip__text strong {
+    color: #fff;
+  }
+  .layer-chip__text span {
+    font-size: 0.92rem;
+    color: var(--on-dark-soft);
+  }
+  /* Phones: two columns of layer names only, so all seven fit in about one screen. Each one still
+     opens its layer on the Water Safety page, where the short description is the first line. */
+  @media (max-width: 599px) {
+    .layer-chips {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .layer-chip {
+      align-items: center;
+      padding: 10px 12px;
+      gap: 8px;
+    }
+    .layer-chip__text span {
+      display: none;
+    }
+    .layer-chips li:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+  }
+  /* Phones: Adam's photo as a shorter crop, so the words start sooner. */
+  @media (max-width: 899px) {
+    .meet :global(.photo img) {
+      aspect-ratio: 4 / 3;
+      object-position: center 35%;
+    }
+  }
+  .layers-band__anywhere {
+    max-width: 760px;
+    margin-top: clamp(28px, 4vw, 44px);
+    padding-top: clamp(24px, 3vw, 32px);
+    border-top: 1px solid rgb(255 255 255 / 0.14);
+  }
+  .layers-band__anywhere h3 {
+    color: #fff;
+    font-size: clamp(1.4rem, 1vw + 1.1rem, 1.9rem);
+  }
+  .layers-band__anywhere p {
+    color: var(--on-dark);
+    font-size: 1.1rem;
+    max-width: 62ch;
+  }
+  /* The ISR section follows straight on in the same color, so it starts with a quiet line instead of a wave. */
+  .layers-band + .isr-band > .wrap {
+    padding-top: clamp(40px, 6vw, 72px);
+    border-top: 1px solid rgb(255 255 255 / 0.14);
+  }
+  .layers-band {
+    padding-bottom: clamp(40px, 6vw, 72px);
+  }
+  .layers-band + .isr-band {
+    padding-top: 0;
+  }
+
+  /* ---------- Survivors + pledge ---------- */
+  .village {
+    padding-block: clamp(40px, 6vw, 80px);
+  }
+  .village__grid {
+    display: grid;
+    gap: 28px;
+    align-items: center;
+  }
   @media (min-width: 900px) {
-    .fb-split {
-      grid-template-columns: minmax(260px, 0.75fr) minmax(0, 1.25fr);
+    .village__grid {
+      grid-template-columns: 1.1fr 1fr;
+      gap: 56px;
     }
-    .fb-split > :first-child {
-      position: sticky;
-      top: 110px;
-    }
+  }
+  .pledge-card {
+    padding: clamp(24px, 3vw, 36px);
+    border-radius: var(--radius);
+    background:
+      radial-gradient(60% 120% at 100% 0%, rgb(255 255 255 / 0.35), transparent 60%),
+      var(--sun);
+    color: var(--abyss);
+  }
+  .pledge-card h2 {
+    margin-bottom: 0.3em;
+  }
+  .pledge-card p {
+    font-size: 1.1rem;
+    max-width: 44ch;
+  }
+  .pledge-card .btn {
+    --btn-bg: var(--abyss);
+    --btn-fg: #fff;
+  }
+  .pledge-card .btn--ghost {
+    --btn-bg: transparent;
+    --btn-fg: var(--abyss);
   }
 
   .home-events {
