@@ -490,7 +490,7 @@ const slug = (label: string) => label.toLowerCase().replace(/[^a-z]+/g, '-').rep
       gap: 12px;
     }
     .site-nav__list {
-      gap: 10px;
+      gap: 14px;
     }
     .site-nav__list a:not(.btn) {
       font-size: 0.9rem;
@@ -501,6 +501,12 @@ const slug = (label: string) => label.toLowerCase().replace(/[^a-z]+/g, '-').rep
     }
     .search-toggle__label {
       display: none;
+    }
+  }
+  /* From 1280px there's room to spare beside the logo, so the menu items get a little more space between them. */
+  @media (min-width: 1280px) and (max-width: 1359px) {
+    .site-nav__list {
+      gap: 18px;
     }
   }
 </style>
