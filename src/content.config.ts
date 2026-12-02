@@ -65,6 +65,8 @@ const events = defineCollection({
     photoAlt: text(),
     /** Show the whole picture instead of filling the frame (for flyers and wide images). */
     photoWhole: z.boolean().default(false),
+    /** Which part of the photo stays in view when it's cropped to the card (CSS object-position, like "center 20%"). */
+    photoFocus: text().transform((v) => (/^[a-z0-9.%\s-]{1,40}$/i.test(v.trim()) ? v.trim() : '')),
     /** Yearly events (like Wear Blue on June 5) always show their next date under "Coming up". */
     repeatsYearly: z.boolean().default(false),
     link: text(),

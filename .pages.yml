@@ -998,6 +998,10 @@ content:
         label: Show the whole picture (for flyers)
         type: boolean
         description: Turn on for flyers or wide pictures so nothing gets cut off.
+      - name: photoFocus
+        label: Which part of the photo to show (optional)
+        type: string
+        description: 'When the photo is cropped to fit the card, this picks which part stays in view. Type left, center or right, then a percentage: "center 0%" keeps the top of the photo, "center 100%" keeps the bottom, and "center 30%" is a little above the middle. Leave empty for the middle. Does nothing when "Show the whole picture" is on.'
       - name: link
         label: Link for sign-ups, tickets or photos (optional)
         type: string
