@@ -1,7 +1,7 @@
 /**
  * Phone carousels: a row of cards you swipe through, with dots under it. Any element with
  * `data-carousel` (holding a `data-carousel-track` row and `data-to` dot buttons) gets this.
- * Used by the numbers and the "anywhere" cards on the home page.
+ * Used by the "anywhere" cards on the Water Safety page.
  */
   // On phones the three facts are a row you swipe through. The dots show which one you're on,
   // and tapping a dot slides to it. On bigger screens the facts sit side by side and this does nothing.

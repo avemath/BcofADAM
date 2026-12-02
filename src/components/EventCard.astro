@@ -6,8 +6,10 @@ import { prose } from '../lib/prose';
 
 interface Props {
   event: CollectionEntry<'events'>;
+  /** The event's own link as a text link instead of a button (the home page keeps one button per section). */
+  quiet?: boolean;
 }
-const { event } = Astro.props;
+const { event, quiet = false } = Astro.props;
 const e = event.data;
 const fmt = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' });
 const monthDay = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', timeZone: 'UTC' });
@@ -84,7 +86,7 @@ const art = /fish|rodeo/.test(t)
     }
     {
       e.link && (
-        <a class="btn btn--ocean event__btn" href={href(e.link)} rel="noopener">
+        <a class:list={[quiet ? 'go-link' : 'btn btn--ocean', 'event__btn']} href={href(e.link)} rel="noopener">
           {e.linkLabel || 'Learn more'}
           {!(e.linkLabel || '').includes(e.title) && <span class="visually-hidden"> about {e.title}</span>}
         </a>

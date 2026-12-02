@@ -134,8 +134,8 @@ const external = (href: string) => /^https?:/.test(href);
 
     {
       rest.length > 0 && (
-        <div class="numbers__more" data-carousel>
-          <ul class="numbers__facts" aria-label="More numbers every parent should know" data-carousel-track>
+        <div class="numbers__more">
+          <ul class="numbers__facts" aria-label="More numbers every parent should know">
             {rest.map((f) => (
               <li class="reveal">
                 {f.picture === 'ages' && (
@@ -194,22 +194,11 @@ const external = (href: string) => /^https?:/.test(href);
               </li>
             ))}
           </ul>
-          {rest.length > 1 && (
-            <div class="numbers__dots">
-              {rest.map((f, i) => (
-                <button type="button" data-to={i} aria-label={`Show ${f.stat} (${i + 1} of ${rest.length})`} aria-current={i === 0 ? 'true' : 'false'} />
-              ))}
-            </div>
-          )}
         </div>
       )
     }
   </div>
 </section>
-
-<script>
-  import '../scripts/carousel';
-</script>
 
 <style>
   .numbers {
@@ -362,11 +351,10 @@ const external = (href: string) => /^https?:/.test(href);
     margin: 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
   }
-  /* position: relative keeps each card's screen-reader-only text inside the card. Without it, that
-     text in an off-screen card of the phone carousel made the whole page scroll sideways. */
+  /* position: relative keeps each card's screen-reader-only text inside the card. */
   .numbers__facts li {
     position: relative;
     display: flex;
@@ -556,70 +544,43 @@ const external = (href: string) => /^https?:/.test(href);
     }
   }
 
-  .numbers__dots {
-    display: none;
-  }
-
-  /* Phones: the three facts become a row you swipe through, with the next card peeking in. */
-  @media (max-width: 759px) {
+  /* 700 to 999px: one card per row, the picture beside the words, so no card sits alone on a row. */
+  @media (min-width: 700px) and (max-width: 999px) {
     .numbers__facts {
-      grid-template-columns: none;
-      grid-auto-flow: column;
-      grid-auto-columns: 86%;
-      gap: 12px;
-      overflow-x: auto;
-      overscroll-behavior-x: contain;
-      scroll-snap-type: x mandatory;
-      margin-inline: calc(-1 * var(--gutter));
-      padding: 4px var(--gutter) 24px;
-      scroll-padding-inline: var(--gutter);
-      scrollbar-width: none;
-    }
-    .numbers__facts::-webkit-scrollbar {
-      display: none;
-    }
-    .numbers__facts li {
-      scroll-snap-align: start;
-    }
-    .numbers__facts:focus-visible {
-      outline: 3px solid var(--aqua);
-      outline-offset: -3px;
-    }
-    .numbers__dots {
-      display: flex;
-      justify-content: center;
-      gap: 0;
-      margin-top: -12px;
-    }
-    .numbers__dots button {
-      display: grid;
-      place-items: center;
-      width: 44px;
-      height: 44px;
-      padding: 0;
-      border: 0;
-      background: none;
-      cursor: pointer;
-    }
-    .numbers__dots button::before {
-      content: '';
-      width: 10px;
-      height: 10px;
-      border-radius: 5px;
-      border: 2px solid var(--ink-soft);
-      transition: width 0.25s ease;
-    }
-    .numbers__dots button[aria-current='true']::before {
-      width: 24px;
-      border-color: var(--ocean);
-      background: var(--ocean);
-    }
-  }
-
-  @media (max-width: 760px) {
-    .numbers__feature {
       grid-template-columns: minmax(0, 1fr);
     }
+    .numbers__facts li {
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      grid-template-rows: auto auto 1fr;
+      column-gap: 24px;
+      align-items: start;
+    }
+    .numbers__facts li > .pic {
+      grid-row: 1 / span 3;
+      margin: 0;
+    }
+    .numbers__facts li > :not(.pic) {
+      grid-column: 2;
+    }
+  }
+
+  /* Phones: the three facts stack, so all of them show without swiping. */
+  @media (max-width: 699px) {
+    .numbers__facts {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+    }
+  }
+
+  /* Below 900px the picture of the children sits above the sentence instead of beside it. */
+  @media (max-width: 899px) {
+    .numbers__feature {
+      grid-template-columns: minmax(0, 1fr);
+      max-width: 640px;
+    }
+  }
+  @media (max-width: 760px) {
     .numbers__facts li {
       padding: 16px 18px;
     }
