@@ -565,11 +565,74 @@ const external = (href: string) => /^https?:/.test(href);
     }
   }
 
-  /* Phones: the three facts stack, so all of them show without swiping. */
+  /* Phones: the same one-card-per-row layout, smaller. A small picture sits beside the number and
+     its sentence; the links run the full width of the card underneath, so the words never get squeezed. */
   @media (max-width: 699px) {
     .numbers__facts {
       grid-template-columns: minmax(0, 1fr);
-      gap: 14px;
+      gap: 12px;
+    }
+    .numbers__facts li {
+      display: grid;
+      grid-template-columns: 112px minmax(0, 1fr);
+      column-gap: 16px;
+      row-gap: 10px;
+      align-items: start;
+    }
+    .numbers__facts li > .pic {
+      grid-column: 1;
+      grid-row: 1;
+      height: auto;
+      min-height: 104px;
+      margin: 0;
+      padding: 10px 8px;
+    }
+    .numbers__facts li > .numbers__fact {
+      grid-column: 2;
+      grid-row: 1;
+    }
+    .numbers__facts li > :not(.pic, .numbers__fact) {
+      grid-column: 1 / -1;
+    }
+    .numbers__fact b {
+      font-size: 2.1rem;
+    }
+    /* Children 1 to 4: smaller figures, "years old" on its own line under the ages. */
+    .pic--ages {
+      flex-wrap: wrap;
+      gap: 4px 5px;
+    }
+    .pic--ages span {
+      width: calc(24px * var(--h));
+    }
+    .pic--ages small,
+    .pic--ages em {
+      font-size: 0.8rem;
+    }
+    .pic--ages em {
+      flex-basis: 100%;
+      margin: 2px 0 0;
+      text-align: center;
+    }
+    /* Ten houses, still five across. */
+    .pic--homes {
+      grid-template-columns: repeat(5, 16px);
+      gap: 8px 4px;
+    }
+    .pic--homes :global(.house-svg) {
+      width: 16px;
+      stroke-width: 2.2;
+    }
+    /* The two yards sit one above the other, each with its label. */
+    .pic--fence {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+    }
+    .numbers__facts .pic--fence :global(.yard-svg) {
+      max-height: 62px;
+    }
+    .yard small {
+      font-size: 0.8rem;
     }
   }
 
