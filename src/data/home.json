@@ -1,7 +1,7 @@
 {
   "heroLede": "Our little brother Adam drowned in our backyard pool at 14 months old, with a house full of family. He survived. We’re his brother and sisters, and this is everything we wish we’d known.",
-  "heroPhoto": "/images/uploads/aj_smile.jpg",
-  "heroPhotoAlt": "Adam in glasses looking up with a small smile, in a sweatshirt that says Mom’s amazing dude",
+  "heroPhoto": "",
+  "heroPhotoAlt": "",
   "heroCaption": "Adam, {{Adam’s age}}.",
   "expect": [
     "A splash and a scream.",
